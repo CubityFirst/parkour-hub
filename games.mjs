@@ -244,4 +244,12 @@ export const games = [
     slug: 'minimax-medium',
     pkg: '../parkour-bench/packages/minimax-medium',
   },
+  {
+    slug: 'astra-low',
+    pkg: '../parkour-bench/packages/astra-low',
+  },
+  {
+    slug: 'astra-high',
+    pkg: '../parkour-bench/packages/astra-high',
+  },
 ];
