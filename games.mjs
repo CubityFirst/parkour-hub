@@ -266,4 +266,8 @@ export const games = [
     slug: 'astra-6-3-xhigh',
     pkg: '../parkour-bench/packages/astra-xhigh',
   },
+  {
+    slug: 'astra-6-3-max',
+    pkg: '../parkour-bench/packages/astra-max',
+  },
 ];
