@@ -248,9 +248,15 @@ export const games = [
   // the older prebuilt astra-med/astra-max. Their bench package slugs stay astra-<effort>:
   // after re-running scripts/ingest.mjs on one, rename the entry it adds. The worker
   // redirects the first links, /astra-low/ and /astra-high/.
+  // astra-6-3-medium saves through direct localStorage properties (skyBest, skyMotion,
+  // skySens), which the per-game isolation can't namespace; no other game uses those keys.
   {
     slug: 'astra-6-3-low',
     pkg: '../parkour-bench/packages/astra-low',
+  },
+  {
+    slug: 'astra-6-3-medium',
+    pkg: '../parkour-bench/packages/astra-medium',
   },
   {
     slug: 'astra-6-3-high',

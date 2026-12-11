@@ -26,7 +26,7 @@ different model:
 | `/kimi-k27-code/` | `../parkour-bench/packages/kimi-k27-code` | Kimi K2.7 Code (no effort setting) |
 | `/deepseek-v4pro-high/` | `../parkour-bench/packages/deepseek-v4pro-*` | DeepSeek V4 Pro (high) |
 | `/minimax-medium/` … `/minimax-max/` | `../parkour-bench/packages/minimax-*` | MiniMax M3.1 Flash (medium, high, xhigh, max) |
-| `/astra-6-3-low/`, `/astra-6-3-high/` | `../parkour-bench/packages/astra-{low,high}` | GPT-6.3-Astra (low, high); `/astra-low/` and `/astra-high/` redirect here |
+| `/astra-6-3-low/` … `/astra-6-3-high/` | `../parkour-bench/packages/astra-{low,medium,high}` | GPT-6.3-Astra (low, medium, high); `/astra-low/` and `/astra-high/` redirect here |
 | `/grok-low/` … `/grok-xhigh/` | `../parkour-bench/packages/grok-*` | Grok 4.7 (low, medium, high, xhigh; it has no max) |
 
 The `../parkour-bench/packages/*` games come from
