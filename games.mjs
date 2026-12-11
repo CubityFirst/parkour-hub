@@ -244,12 +244,16 @@ export const games = [
     slug: 'minimax-medium',
     pkg: '../parkour-bench/packages/minimax-medium',
   },
+  // GPT-6.3-Astra bench runs are served at astra-6-3-<effort>, so they can't be confused with
+  // the older prebuilt astra-med/astra-max. Their bench package slugs stay astra-<effort>:
+  // after re-running scripts/ingest.mjs on one, rename the entry it adds. The worker
+  // redirects the first links, /astra-low/ and /astra-high/.
   {
-    slug: 'astra-low',
+    slug: 'astra-6-3-low',
     pkg: '../parkour-bench/packages/astra-low',
   },
   {
-    slug: 'astra-high',
+    slug: 'astra-6-3-high',
     pkg: '../parkour-bench/packages/astra-high',
   },
 ];

@@ -13,6 +13,8 @@ const MOVED: [RegExp, string][] = [
   [/^\/haiku(\/.*)?$/, '/haiku-high/'], // original Haiku 5.5 build, replaced by the bench runs
   [/^\/sonnet(\/.*)?$/, '/sonnet-high/'], // original Sonnet 5.5 build, replaced by the bench runs
   [/^\/opus(\/.*)?$/, '/opus-high/'], // original Opus 5.5 build, replaced by the bench runs
+  [/^\/astra-low(\/.*)?$/, '/astra-6-3-low/'], // GPT-6.3-Astra, first served under this slug
+  [/^\/astra-high(\/.*)?$/, '/astra-6-3-high/'], // GPT-6.3-Astra, first served under this slug
 ];
 
 export default {
