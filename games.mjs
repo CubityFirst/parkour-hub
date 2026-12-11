@@ -270,4 +270,9 @@ export const games = [
     slug: 'astra-6-3-max',
     pkg: '../parkour-bench/packages/astra-max',
   },
+  // Run by the user in Codex's persistent mode (about an hour), supplied as a zip.
+  {
+    slug: 'astra-6-3-persistent',
+    pkg: '../parkour-bench/packages/astra-persistent',
+  },
 ];
