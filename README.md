@@ -9,6 +9,7 @@ different model:
 | `/opus-low/` … `/opus-max/` | `../parkour-bench/packages/opus-*` | Opus 5.5 (low, medium, high, xhigh, max) |
 | `/opus5-low/` … `/opus5-max/` | `../parkour-bench/packages/opus5-*` | Opus 5 (low, medium, high, xhigh, max) |
 | `/opus47-low/` … `/opus47-max/` | `../parkour-bench/packages/opus47-*` | Opus 4.7 (low, medium, high, xhigh, max) |
+| `/opus46-low/` … `/opus46-max/` | `../parkour-bench/packages/opus46-*` | Opus 4.6 (low, medium, high, max; no xhigh level) |
 | `/sonnet-low/` … `/sonnet-max/` | `../parkour-bench/packages/sonnet-*` | Sonnet 5.5 (low, medium, high, xhigh, max) |
 | `/sonnet5-low/` … `/sonnet5-max/` | `../parkour-bench/packages/sonnet5-*` | Sonnet 5 (low, medium, high, xhigh, max) |
 | `/sonnet46-low/` … `/sonnet46-max/` | `../parkour-bench/packages/sonnet46-*` | Sonnet 4.6 (low, medium, high, max; no xhigh level) |

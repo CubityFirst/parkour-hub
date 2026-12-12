@@ -351,4 +351,20 @@ export const games = [
     slug: 'opus47-max',
     pkg: '../parkour-bench/packages/opus47-max',
   },
+  {
+    slug: 'opus46-low',
+    pkg: '../parkour-bench/packages/opus46-low',
+  },
+  {
+    slug: 'opus46-medium',
+    pkg: '../parkour-bench/packages/opus46-medium',
+  },
+  {
+    slug: 'opus46-high',
+    pkg: '../parkour-bench/packages/opus46-high',
+  },
+  {
+    slug: 'opus46-max',
+    pkg: '../parkour-bench/packages/opus46-max',
+  },
 ];
