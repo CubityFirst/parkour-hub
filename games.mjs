@@ -411,4 +411,8 @@ export const games = [
     slug: 'opus5-low-ultracode',
     pkg: '../parkour-bench/packages/opus5-low-ultracode',
   },
+  {
+    slug: 'haiku-medium-ultracode',
+    pkg: '../parkour-bench/packages/haiku-medium-ultracode',
+  },
 ];

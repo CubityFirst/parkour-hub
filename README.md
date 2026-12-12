@@ -14,7 +14,7 @@ different model:
 | `/sonnet-low/` … `/sonnet-max/`, `/sonnet-low-ultracode/` | `../parkour-bench/packages/sonnet-*` | Sonnet 5.5 (low, medium, high, xhigh, max; low also with ultracode) |
 | `/sonnet5-low/` … `/sonnet5-max/` | `../parkour-bench/packages/sonnet5-*` | Sonnet 5 (low, medium, high, xhigh, max) |
 | `/sonnet46-low/` … `/sonnet46-max/` | `../parkour-bench/packages/sonnet46-*` | Sonnet 4.6 (low, medium, high, max; no xhigh level) |
-| `/haiku-low/` … `/haiku-max/`, `/haiku-low-ultracode/` | `../parkour-bench/packages/haiku-*` | Haiku 5.5 (low, medium, high, xhigh, max; low also with ultracode) |
+| `/haiku-low/` … `/haiku-max/`, `/haiku-<effort>-ultracode/` | `../parkour-bench/packages/haiku-*` | Haiku 5.5 (low, medium, high, xhigh, max; low and medium also with ultracode) |
 | `/astra-med/` | `games/prebuilt/astra-med` | Astra (medium), prebuilt |
 | `/astra-max/` | `games/prebuilt/astra-max` | Astra (max), prebuilt |
 | `/glm-low/`, `/glm-max/` | `../parkour-bench/packages/glm-*` | GLM-5.3-Flash (low, max) |
