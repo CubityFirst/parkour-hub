@@ -201,6 +201,29 @@
     .efforts label:hover { color: var(--ink); }
     .efforts input:checked + label { position: relative; z-index: 1; background: var(--ink); border-color: var(--ink); color: #fff; }
     .efforts input:focus-visible + label { position: relative; z-index: 2; outline: 2px solid var(--red); outline-offset: 2px; }
+    /* Ultracode switch: swaps Low for the Low + ultracode build. Low stays lit while it's on. */
+    .efforts:has(.uc:checked) .uc-base { position: relative; z-index: 1; background: var(--ink); border-color: var(--ink); color: #fff; }
+    .efforts:has(.uc:focus-visible) .uc-base { position: relative; z-index: 2; outline: 2px solid var(--red); outline-offset: 2px; }
+    .uc-switch { margin: -2px 0 6px; }
+    .uc-switch label {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+    }
+    .uc-switch label:hover { color: var(--ink); }
+    .uc-switch small { font-weight: 400; letter-spacing: .05em; text-transform: none; }
+    .uc-switch .track {
+      position: relative; width: 28px; height: 16px; border-radius: 8px; background: var(--line);
+      transition: background .15s ease;
+    }
+    .uc-switch .track::after {
+      content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
+      background: #fff; transition: transform .15s ease;
+    }
+    .uc-switch .uc-on { display: none; color: var(--ink); }
+    .uc-switch .uc-on .track { background: var(--red); }
+    .uc-switch .uc-on .track::after { transform: translateX(12px); }
+    .family:has(.uc:checked) .uc-switch .uc-off { display: none; }
+    .family:has(.uc:checked) .uc-switch .uc-on { display: inline-flex; }
     /* Without :has() every build in a family stays visible, stacked, rather than none. */
     @supports selector(:has(*)) {
       .family .v-shot, .family .v-info { display: none; }
@@ -220,7 +243,7 @@
       .grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .card, .play span, .efforts label, .companies a { transition: none; }
+      .card, .play span, .efforts label, .companies a, .uc-switch .track, .uc-switch .track::after { transition: none; }
       html { scroll-behavior: auto; }
     }
   </style>

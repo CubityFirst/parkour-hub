@@ -93,7 +93,7 @@ for (const g of games) {
 }
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // Games from the same model share one card, with an effort picker to switch between builds.
-const efforts = ['low', 'medium', 'high', 'xhigh', 'max', 'persistent'];
+const efforts = ['low', 'low-ultracode', 'medium', 'high', 'xhigh', 'max', 'persistent'];
 const rank = (e) => (efforts.includes(e) ? efforts.indexOf(e) : efforts.length);
 const families = [];
 for (const g of games) {
@@ -134,12 +134,28 @@ function card(f, i) {
   const shots = f.games
     .map((g) => `<a class="v-shot" data-v="${g.slug}" href="/${g.slug}/" tabindex="-1" aria-hidden="true">${shotImg(g)}</a>`)
     .join('');
+  // A 'low-ultracode' build isn't its own segment: an Ultracode switch under the picker swaps it with Low.
+  const uc = f.games.find((g) => g.effort === 'low-ultracode');
+  const ucBase = uc && f.games.find((g) => g.effort === 'low');
+  const radio = (g, extra = '') =>
+    `<input type="radio" name="effort-${i}" id="pick-${g.slug}"${g.slug === picked ? ' checked' : ''}${extra}>`;
   const options = f.games
-    .map(
-      (g) => `
-          <input type="radio" name="effort-${i}" id="pick-${g.slug}"${g.slug === picked ? ' checked' : ''}><label for="pick-${g.slug}">${esc(g.effort ?? g.slug)}</label>`,
+    .filter((g) => g !== uc || !ucBase)
+    .map((g) =>
+      g === ucBase
+        ? `
+          ${radio(g)}<label class="uc-base" for="pick-${g.slug}">${esc(g.effort)}</label>${radio(uc, ` class="uc" aria-label="low, ultracode"`)}`
+        : `
+          ${radio(g)}<label for="pick-${g.slug}">${esc(g.effort ?? g.slug)}</label>`,
     )
     .join('');
+  const toggle = ucBase
+    ? `
+          <div class="uc-switch">
+            <label class="uc-off" for="pick-${uc.slug}"><span class="track" aria-hidden="true"></span>Ultracode <small>at low</small></label>
+            <label class="uc-on" for="pick-${ucBase.slug}"><span class="track" aria-hidden="true"></span>Ultracode <small>at low</small></label>
+          </div>`
+    : '';
   const infos = f.games.map((g) => `
         <a class="v-info" data-v="${g.slug}" href="/${g.slug}/">${info(g)}
         </a>`).join('');
@@ -150,7 +166,7 @@ function card(f, i) {
           <div class="model">${esc(f.model)}</div>
           <fieldset class="efforts">
             <legend>${esc(f.model)} effort level</legend>${options}
-          </fieldset>${infos}
+          </fieldset>${toggle}${infos}
         </div>
       </article>`;
 }
