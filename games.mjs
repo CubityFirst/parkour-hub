@@ -407,4 +407,8 @@ export const games = [
     slug: 'sonnet-low-ultracode',
     pkg: '../parkour-bench/packages/sonnet-low-ultracode',
   },
+  {
+    slug: 'opus5-low-ultracode',
+    pkg: '../parkour-bench/packages/opus5-low-ultracode',
+  },
 ];
