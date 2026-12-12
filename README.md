@@ -8,6 +8,7 @@ different model:
 | --- | --- | --- |
 | `/opus-low/` … `/opus-max/` | `../parkour-bench/packages/opus-*` | Opus 5.5 (low, medium, high, xhigh, max) |
 | `/sonnet-low/` … `/sonnet-max/` | `../parkour-bench/packages/sonnet-*` | Sonnet 5.5 (low, medium, high, xhigh, max) |
+| `/sonnet5-low/` … `/sonnet5-max/` | `../parkour-bench/packages/sonnet5-*` | Sonnet 5 (low, medium, high, xhigh, max) |
 | `/haiku-low/` … `/haiku-max/` | `../parkour-bench/packages/haiku-*` | Haiku 5.5 (low, medium, high, xhigh, max) |
 | `/astra-med/` | `games/prebuilt/astra-med` | Astra (medium), prebuilt |
 | `/astra-max/` | `games/prebuilt/astra-max` | Astra (max), prebuilt |

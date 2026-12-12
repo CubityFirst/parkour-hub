@@ -275,4 +275,24 @@ export const games = [
     slug: 'astra-6-3-persistent',
     pkg: '../parkour-bench/packages/astra-persistent',
   },
+  {
+    slug: 'sonnet5-low',
+    pkg: '../parkour-bench/packages/sonnet5-low',
+  },
+  {
+    slug: 'sonnet5-medium',
+    pkg: '../parkour-bench/packages/sonnet5-medium',
+  },
+  {
+    slug: 'sonnet5-high',
+    pkg: '../parkour-bench/packages/sonnet5-high',
+  },
+  {
+    slug: 'sonnet5-xhigh',
+    pkg: '../parkour-bench/packages/sonnet5-xhigh',
+  },
+  {
+    slug: 'sonnet5-max',
+    pkg: '../parkour-bench/packages/sonnet5-max',
+  },
 ];
