@@ -201,15 +201,20 @@
     .efforts label:hover { color: var(--ink); }
     .efforts input:checked + label { position: relative; z-index: 1; background: var(--ink); border-color: var(--ink); color: #fff; }
     .efforts input:focus-visible + label { position: relative; z-index: 2; outline: 2px solid var(--red); outline-offset: 2px; }
-    /* Ultracode switch: swaps Low for the Low + ultracode build. Low stays lit while it's on. */
-    .efforts:has(.uc:checked) .uc-base { position: relative; z-index: 1; background: var(--ink); border-color: var(--ink); color: #fff; }
-    .efforts:has(.uc:focus-visible) .uc-base { position: relative; z-index: 2; outline: 2px solid var(--red); outline-offset: 2px; }
+    /* Ultracode switch: swaps an effort for its ultracode build, and stays on while moving between efforts
+       that have one. Each segment has a plain label and an ultracode label; one shows at a time. */
+    .efforts label.seg-first { margin-left: 0; border-radius: 2px 0 0 2px; }
+    .efforts label.seg-last { border-radius: 0 2px 2px 0; }
+    .efforts .seg-uc { display: none; }
+    .family:has(.uc:checked) .efforts .seg.has-uc { display: none; }
+    .family:has(.uc:checked) .efforts .seg-uc { display: block; }
     .uc-switch { margin: -2px 0 6px; }
-    .uc-switch label {
-      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+    .uc-switch label, .uc-switch .uc-na {
+      display: none; align-items: center; gap: 8px; cursor: pointer;
       font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
     }
     .uc-switch label:hover { color: var(--ink); }
+    .uc-switch .uc-na { display: inline-flex; cursor: default; opacity: .5; }
     .uc-switch small { font-weight: 400; letter-spacing: .05em; text-transform: none; }
     .uc-switch .track {
       position: relative; width: 28px; height: 16px; border-radius: 8px; background: var(--line);
@@ -219,11 +224,9 @@
       content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
       background: #fff; transition: transform .15s ease;
     }
-    .uc-switch .uc-on { display: none; color: var(--ink); }
+    .uc-switch .uc-on { color: var(--ink); }
     .uc-switch .uc-on .track { background: var(--red); }
     .uc-switch .uc-on .track::after { transform: translateX(12px); }
-    .family:has(.uc:checked) .uc-switch .uc-off { display: none; }
-    .family:has(.uc:checked) .uc-switch .uc-on { display: inline-flex; }
     /* Without :has() every build in a family stays visible, stacked, rather than none. */
     @supports selector(:has(*)) {
       .family .v-shot, .family .v-info { display: none; }

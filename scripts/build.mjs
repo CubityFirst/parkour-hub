@@ -93,8 +93,11 @@ for (const g of games) {
 }
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // Games from the same model share one card, with an effort picker to switch between builds.
-const efforts = ['minimal', 'low', 'low-ultracode', 'medium', 'high', 'xhigh', 'max', 'persistent'];
-const rank = (e) => (efforts.includes(e) ? efforts.indexOf(e) : efforts.length);
+const efforts = ['minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'persistent'];
+const rank = (e) => {
+  const base = (e ?? '').replace(/-ultracode$/, '');
+  return (efforts.includes(base) ? efforts.indexOf(base) : efforts.length) + (base === e ? 0 : 0.5);
+};
 const families = [];
 for (const g of games) {
   let family = families.find((f) => f.model === g.model);
@@ -125,7 +128,7 @@ function card(f, i) {
         </div>
       </a>`;
   }
-  const picked = f.games.at(-1).slug; // start on the highest effort
+  const picked = f.games.filter((g) => !(g.effort ?? '').endsWith('-ultracode')).at(-1).slug; // start on the highest effort
   for (const g of f.games) {
     const on = `.family:has(#pick-${g.slug}:checked)`;
     variantCss.push(`${on} .v-shot[data-v="${g.slug}"] { display: block; }`);
@@ -134,26 +137,39 @@ function card(f, i) {
   const shots = f.games
     .map((g) => `<a class="v-shot" data-v="${g.slug}" href="/${g.slug}/" tabindex="-1" aria-hidden="true">${shotImg(g)}</a>`)
     .join('');
-  // A 'low-ultracode' build isn't its own segment: an Ultracode switch under the picker swaps it with Low.
-  const uc = f.games.find((g) => g.effort === 'low-ultracode');
-  const ucBase = uc && f.games.find((g) => g.effort === 'low');
+  // An '<effort>-ultracode' build isn't its own segment: an Ultracode switch under the picker swaps it with
+  // its base effort, and stays on while you move between efforts that have an ultracode build.
+  const ucOf = (g) => f.games.find((u) => u.effort === `${g.effort}-ultracode`);
+  const bases = f.games.filter((g) => !(g.effort ?? '').endsWith('-ultracode') || !f.games.some((b) => `${b.effort}-ultracode` === g.effort));
+  const pairs = bases.map((g) => [g, ucOf(g)]).filter(([, u]) => u);
   const radio = (g, extra = '') =>
     `<input type="radio" name="effort-${i}" id="pick-${g.slug}"${g.slug === picked ? ' checked' : ''}${extra}>`;
-  const options = f.games
-    .filter((g) => g !== uc || !ucBase)
-    .map((g) =>
-      g === ucBase
+  const options = bases
+    .map((g, n) => {
+      const u = ucOf(g);
+      const edge = n === 0 ? ' seg-first' : n === bases.length - 1 ? ' seg-last' : '';
+      const plain = `${radio(g)}<label class="seg${u ? ' has-uc' : ''}${edge}" for="pick-${g.slug}">${esc(g.effort ?? g.slug)}</label>`;
+      return u
         ? `
-          ${radio(g)}<label class="uc-base" for="pick-${g.slug}">${esc(g.effort)}</label>${radio(uc, ` class="uc" aria-label="low, ultracode"`)}`
+          ${plain}${radio(u, ` class="uc" aria-label="${esc(g.effort)}, ultracode"`)}<label class="seg seg-uc${edge}" for="pick-${u.slug}">${esc(g.effort)}</label>`
         : `
-          ${radio(g)}<label for="pick-${g.slug}">${esc(g.effort ?? g.slug)}</label>`,
-    )
+          ${plain}`;
+    })
     .join('');
-  const toggle = ucBase
+  const knob = '<span class="track" aria-hidden="true"></span>Ultracode';
+  for (const [g, u] of pairs) {
+    variantCss.push(`.family:has(#pick-${g.slug}:checked) .uc-off[for="pick-${u.slug}"] { display: inline-flex; }`);
+    variantCss.push(`.family:has(#pick-${u.slug}:checked) .uc-on[for="pick-${g.slug}"] { display: inline-flex; }`);
+    variantCss.push(`.family:has(#pick-${g.slug}:checked) .uc-na, .family:has(#pick-${u.slug}:checked) .uc-na { display: none; }`);
+  }
+  const toggle = pairs.length
     ? `
-          <div class="uc-switch">
-            <label class="uc-off" for="pick-${uc.slug}"><span class="track" aria-hidden="true"></span>Ultracode <small>at low</small></label>
-            <label class="uc-on" for="pick-${ucBase.slug}"><span class="track" aria-hidden="true"></span>Ultracode <small>at low</small></label>
+          <div class="uc-switch">${pairs
+            .map(([g, u]) => `
+            <label class="uc-off" for="pick-${u.slug}">${knob}</label>
+            <label class="uc-on" for="pick-${g.slug}">${knob}</label>`)
+            .join('')}
+            <span class="uc-na">${knob} <small>not run at this effort</small></span>
           </div>`
     : '';
   const infos = f.games.map((g) => `
