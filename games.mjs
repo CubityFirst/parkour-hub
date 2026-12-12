@@ -387,4 +387,8 @@ export const games = [
     slug: 'opus48-max',
     pkg: '../parkour-bench/packages/opus48-max',
   },
+  {
+    slug: 'qwen38-max-medium',
+    pkg: '../parkour-bench/packages/qwen38-max-medium',
+  },
 ];
