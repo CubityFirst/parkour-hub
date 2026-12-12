@@ -93,7 +93,7 @@ for (const g of games) {
 }
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // Games from the same model share one card, with an effort picker to switch between builds.
-const efforts = ['low', 'low-ultracode', 'medium', 'high', 'xhigh', 'max', 'persistent'];
+const efforts = ['minimal', 'low', 'low-ultracode', 'medium', 'high', 'xhigh', 'max', 'persistent'];
 const rank = (e) => (efforts.includes(e) ? efforts.indexOf(e) : efforts.length);
 const families = [];
 for (const g of games) {
