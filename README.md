@@ -7,6 +7,7 @@ different model:
 | Path | Project folder | Model |
 | --- | --- | --- |
 | `/opus-low/` … `/opus-max/` | `../parkour-bench/packages/opus-*` | Opus 5.5 (low, medium, high, xhigh, max) |
+| `/opus5-low/` … `/opus5-max/` | `../parkour-bench/packages/opus5-*` | Opus 5 (low, medium, high, xhigh, max) |
 | `/sonnet-low/` … `/sonnet-max/` | `../parkour-bench/packages/sonnet-*` | Sonnet 5.5 (low, medium, high, xhigh, max) |
 | `/sonnet5-low/` … `/sonnet5-max/` | `../parkour-bench/packages/sonnet5-*` | Sonnet 5 (low, medium, high, xhigh, max) |
 | `/haiku-low/` … `/haiku-max/` | `../parkour-bench/packages/haiku-*` | Haiku 5.5 (low, medium, high, xhigh, max) |

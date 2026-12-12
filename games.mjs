@@ -295,4 +295,24 @@ export const games = [
     slug: 'sonnet5-max',
     pkg: '../parkour-bench/packages/sonnet5-max',
   },
+  {
+    slug: 'opus5-low',
+    pkg: '../parkour-bench/packages/opus5-low',
+  },
+  {
+    slug: 'opus5-medium',
+    pkg: '../parkour-bench/packages/opus5-medium',
+  },
+  {
+    slug: 'opus5-high',
+    pkg: '../parkour-bench/packages/opus5-high',
+  },
+  {
+    slug: 'opus5-xhigh',
+    pkg: '../parkour-bench/packages/opus5-xhigh',
+  },
+  {
+    slug: 'opus5-max',
+    pkg: '../parkour-bench/packages/opus5-max',
+  },
 ];
