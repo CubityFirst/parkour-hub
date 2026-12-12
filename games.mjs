@@ -391,4 +391,8 @@ export const games = [
     slug: 'qwen38-max-medium',
     pkg: '../parkour-bench/packages/qwen38-max-medium',
   },
+  {
+    slug: 'opus48-low-ultracode',
+    pkg: '../parkour-bench/packages/opus48-low-ultracode',
+  },
 ];
