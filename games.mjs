@@ -403,4 +403,8 @@ export const games = [
     slug: 'haiku-low-ultracode',
     pkg: '../parkour-bench/packages/haiku-low-ultracode',
   },
+  {
+    slug: 'sonnet-low-ultracode',
+    pkg: '../parkour-bench/packages/sonnet-low-ultracode',
+  },
 ];
