@@ -20,6 +20,8 @@ export const releases = {
   'GPT-6-Luna': { date: '2026-09-22', source: 'https://artificialanalysis.ai/models/releases/gpt-6-luna' },
   'GPT-6.1-Terra': { date: '2026-10-26', source: 'https://x.com/OpenAI/status/2114780720170164735' },
   'GPT-6.3-Astra': { date: '2026-12-11', source: 'https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/' },
+  // Google
+  'Gemini 4 Neon': { date: '2026-11-18', source: 'https://www.meshy.ai/blog/gemini-4-neon-release' },
   // xAI
   'Grok 4.7': { date: '2026-09-21', source: 'https://decrypt.co/378824' },
   // DeepSeek

@@ -451,4 +451,8 @@ export const games = [
     slug: 'sonnet-max-ultracode',
     pkg: '../parkour-bench/packages/sonnet-max-ultracode',
   },
+  {
+    slug: 'gemini4-neon-low',
+    pkg: '../parkour-bench/packages/gemini4-neon-low',
+  },
 ];
