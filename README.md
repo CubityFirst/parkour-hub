@@ -21,6 +21,7 @@ different model:
 | `/glm/` | `games/mirrors-edge-glm53-flash-high` | GLM-5.3-Flash (high) |
 | `/qwen/` | `games/mirrors-edge-qwen38-flash-xhigh` | Qwen3.8 Flash (xhigh), unfinished |
 | `/qwen38-max-medium/` | `../parkour-bench/packages/qwen38-max-*` | Qwen3.8 Max (medium) |
+| `/qwen4-35b/` | `../parkour-bench/packages/qwen4-35b` | Qwen4 35B-A3B (Pi, Good_Vision, default effort) |
 | `/kimi/` | `games/mirrors-edge-kimi-k3-max` | Kimi K3 (max) |
 | `/deepseek/` | `games/mirrors-edge-deepseek41-flash-high` | DeepSeek V4.1 Flash (high) |
 | `/luna-low/` | `games/mirrors-edge-luna6-low` | GPT-6-Luna (low) |

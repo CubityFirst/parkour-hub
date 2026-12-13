@@ -415,4 +415,8 @@ export const games = [
     slug: 'haiku-medium-ultracode',
     pkg: '../parkour-bench/packages/haiku-medium-ultracode',
   },
+  {
+    slug: 'qwen4-35b',
+    pkg: '../parkour-bench/packages/qwen4-35b',
+  },
 ];
