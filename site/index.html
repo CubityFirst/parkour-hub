@@ -93,6 +93,48 @@
     }
     .companies a:hover, .companies a:focus-visible { border-color: var(--red); color: var(--red); outline: none; }
 
+    /* Release timeline: a row per company, model markers placed by release date. The track
+       keeps a minimum width so labels stay legible; narrow screens scroll it sideways. */
+    .timeline {
+      margin-top: 8px; padding: 18px 18px 14px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 4px;
+    }
+    .timeline-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+    .timeline-head h2 {
+      margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+    }
+    .timeline-head span { font-size: 13px; color: var(--muted); }
+    .timeline-scroll { overflow-x: auto; padding-bottom: 4px; }
+    .timeline-track { position: relative; min-width: calc(940px + 112px); }
+    .tl-years { position: absolute; inset: 0 0 0 112px; pointer-events: none; }
+    .tl-years span { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+    .tl-row > * { position: relative; }
+    .tl-row { display: grid; grid-template-columns: 112px 1fr; align-items: start; border-top: 1px solid var(--line); }
+    .tl-row:first-child { border-top: 0; }
+    .tl-company {
+      padding: 7px 10px 7px 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .tl-marks { position: relative; height: calc(var(--lines) * 24px + 8px); }
+    .mark {
+      position: absolute; top: calc(var(--line) * 24px + 5px);
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      margin-left: -4px; padding: 1px 6px 1px 0; border-radius: 2px;
+      font-size: 13px; font-weight: 500; line-height: 20px; color: var(--ink);
+    }
+    .mark.flip { flex-direction: row-reverse; margin-left: 0; padding: 1px 0 1px 6px; transform: translateX(calc(-100% + 4px)); }
+    .mark .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); flex: none; }
+    .mark:hover, .mark:focus-visible { color: var(--red); outline: none; }
+    .mark:hover .dot, .mark:focus-visible .dot { background: var(--red); }
+    .mark:focus-visible { box-shadow: 0 0 0 2px var(--red); }
+    .tl-axis { border-top: 1px solid var(--ink); }
+    .tl-ticks { position: relative; height: 22px; }
+    .tick { position: absolute; top: 0; padding-top: 6px; font-size: 11px; color: var(--muted); transform: translateX(-50%); }
+    .tick::before { content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 4px; background: var(--ink); }
+    .tick.year { font-weight: 700; color: var(--ink); }
+    /* The card a timeline marker jumps to gets a red outline. */
+    .card:target { outline: 3px solid var(--red); outline-offset: 3px; }
+    .card { scroll-margin-top: 24px; }
+
     /* Company sections share the card grid's columns: each spans as many columns as it has
        cards (up to 3), so one-model companies sit side by side instead of a row each. */
     .sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
@@ -260,7 +302,7 @@
     </div>
   </header>
   <main>
-    <nav class="companies" aria-label="Companies"><!-- COMPANY-NAV --></nav>
+    <nav class="companies" aria-label="Companies"><!-- COMPANY-NAV --></nav><!-- TIMELINE -->
     <div class="sections"><!-- GAMES --></div>
   </main>
   <footer>

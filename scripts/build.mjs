@@ -7,6 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { companies, companyOf, OTHER } from '../companies.mjs';
 import { games as entries } from '../games.mjs';
+import { releases } from '../releases.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -116,12 +117,13 @@ const info = (g) => `
           <span class="play">Play <span aria-hidden="true">&rarr;</span></span>`;
 // Each picker option reveals its own shot and text; the rules are generated per build.
 const variantCss = [];
+const modelAnchor = (model) => 'model-' + model.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function card(f, i) {
   const num = `<span class="num">${String(i + 1).padStart(2, '0')}</span>`;
   if (f.games.length === 1) {
     const [g] = f.games;
     return `
-      <a class="card" href="/${g.slug}/">
+      <a class="card" id="${modelAnchor(g.model)}" href="/${g.slug}/">
         <div class="shot">${shotImg(g)}${num}</div>
         <div class="body">
           <div class="model">${esc(g.model)}${g.effort ? ` <span>${esc(g.effort)}</span>` : ''}</div>${info(g)}
@@ -176,7 +178,7 @@ function card(f, i) {
         <a class="v-info" data-v="${g.slug}" href="/${g.slug}/">${info(g)}
         </a>`).join('');
   return `
-      <article class="card family">
+      <article class="card family" id="${modelAnchor(f.model)}">
         <div class="shot">${shots}${num}</div>
         <div class="body">
           <div class="model">${esc(f.model)}</div>
@@ -209,6 +211,73 @@ const cards = sections
     </section>`;
   })
   .join('');
+// Release timeline: one row per company, a marker per model at its public release date, each
+// linking to the model's card. Positions are percentages of the date range; labels that would
+// overlap within a row drop to a second (third...) line, assuming the track's minimum width.
+const TRACK_PX = 940; // matches .timeline-track min-width in site/index.html
+const parseDay = (d) => new Date(d.length === 7 ? d + '-15' : d).getTime();
+const dated = families
+  .map((f) => ({ f, r: releases[f.model] }))
+  .filter(({ r }) => r)
+  .map(({ f, r }) => ({ f, date: r.date, t: parseDay(r.date), company: companyOf(f.games[0]) }));
+let timeline = '';
+if (dated.length) {
+  const first = new Date(Math.min(...dated.map((d) => d.t)));
+  const last = new Date(Math.max(...dated.map((d) => d.t)));
+  const start = Date.UTC(first.getUTCFullYear(), first.getUTCMonth() - 1, 1);
+  const end = Date.UTC(last.getUTCFullYear(), last.getUTCMonth() + 2, 1);
+  const pct = (t) => ((t - start) / (end - start)) * 100;
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const fmt = (d) => {
+    const [y, m, day] = d.split('-').map(Number);
+    return day ? `${day} ${months[m - 1]} ${y}` : `${months[m - 1]} ${y}`;
+  };
+  const ticks = [];
+  const years = [];
+  for (let y = new Date(start).getUTCFullYear(), m = new Date(start).getUTCMonth(); Date.UTC(y, m, 1) <= end; m++) {
+    if (m === 12) { m = 0; y++; }
+    const t = Date.UTC(y, m, 1);
+    if (t > end) break;
+    if (m === 0) years.push(`<span style="left:${pct(t).toFixed(2)}%"></span>`);
+    if (m % 3 === 0) ticks.push(`<span class="tick${m === 0 ? ' year' : ''}" style="left:${pct(t).toFixed(2)}%">${m === 0 ? y : months[m]}</span>`);
+  }
+  const rows = [...companies.map((c) => c.name), OTHER]
+    .map((name) => dated.filter((d) => d.company === name).sort((a, b) => a.t - b.t))
+    .filter((r) => r.length)
+    .map((r) => {
+      // Each line keeps the pixel spans it already holds; a label goes on the first line it fits.
+      // Labels that would run off the right end sit to the left of their dot instead.
+      const lines = [];
+      const marks = r.map((d) => {
+        const x = (pct(d.t) / 100) * TRACK_PX;
+        const w = d.f.model.length * 7.2 + 22;
+        const flip = x + w > TRACK_PX;
+        const span = flip ? [x - w, x + 6] : [x - 6, x + w];
+        let line = lines.findIndex((l) => l.every(([a, b]) => span[1] + 8 <= a || span[0] >= b + 8));
+        if (line === -1) line = lines.push([]) - 1;
+        lines[line].push(span);
+        return `<a class="mark${flip ? ' flip' : ''}" href="#${modelAnchor(d.f.model)}" style="left:${pct(d.t).toFixed(2)}%;--line:${line}" title="${esc(d.f.model)}, released ${fmt(d.date)}"><span class="dot"></span>${esc(d.f.model)}</a>`;
+      });
+      return `
+        <div class="tl-row" style="--lines:${lines.length}">
+          <div class="tl-company">${esc(r[0].company)}</div>
+          <div class="tl-marks">${marks.join('')}</div>
+        </div>`;
+    });
+  timeline = `
+    <section class="timeline" aria-labelledby="timeline-h">
+      <div class="timeline-head">
+        <h2 id="timeline-h">Release timeline</h2>
+        <span>When each model became publicly available. Click one to jump to its card.</span>
+      </div>
+      <div class="timeline-scroll">
+        <div class="timeline-track">
+          <div class="tl-years" aria-hidden="true">${years.join('')}</div>${rows.join('')}
+          <div class="tl-row tl-axis"><div class="tl-company"></div><div class="tl-ticks">${ticks.join('')}</div></div>
+        </div>
+      </div>
+    </section>`;
+}
 const nav = sections.map((s) => `<a href="#${anchor(s.name)}">${esc(s.name)}</a>`).join('');
 const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
 const tens = ['', '', 'twenty', 'thirty'];
@@ -220,6 +289,7 @@ writeFileSync(
   readFileSync(indexPath, 'utf8')
     .replace('<!-- GAMES -->', cards)
     .replace('<!-- COMPANY-NAV -->', nav)
+    .replace('<!-- TIMELINE -->', timeline)
     .replace('/* VARIANTS */', variantCss.join('\n        '))
     .replaceAll('<!-- count -->', word(games.length))
     .replaceAll('<!-- Count -->', cap(word(games.length)))
