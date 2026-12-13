@@ -471,4 +471,8 @@ export const games = [
     slug: 'gemini4-neon-xhigh',
     pkg: '../parkour-bench/packages/gemini4-neon-xhigh',
   },
+  {
+    slug: 'deepseek-v4pro-max',
+    pkg: '../parkour-bench/packages/deepseek-v4pro-max',
+  },
 ];

@@ -33,7 +33,7 @@ different model:
 | `/terra-low/` … `/terra-max/` | `../parkour-bench/packages/terra-*` | GPT-5.6-Terra (low, medium, high, xhigh, max) |
 | `/terra61-low/` … `/terra61-max/` | `../parkour-bench/packages/terra61-*` | GPT-6.1-Terra (low, medium, high, xhigh, max) |
 | `/kimi-k27-code/` | `../parkour-bench/packages/kimi-k27-code` | Kimi K2.7 Code (no effort setting) |
-| `/deepseek-v4pro-high/` | `../parkour-bench/packages/deepseek-v4pro-*` | DeepSeek V4 Pro (high) |
+| `/deepseek-v4pro-high/`, `/deepseek-v4pro-max/` | `../parkour-bench/packages/deepseek-v4pro-*` | DeepSeek V4 Pro (high, max) |
 | `/minimax-medium/` … `/minimax-max/` | `../parkour-bench/packages/minimax-*` | MiniMax M3.1 Flash (medium, high, xhigh, max) |
 | `/astra-6-3-low/` … `/astra-6-3-persistent/` | `../parkour-bench/packages/astra-{low,medium,high,xhigh,max,persistent}` | GPT-6.3-Astra (low to max, plus persistent); `/astra-low/` and `/astra-high/` redirect here |
 | `/grok-low/` … `/grok-xhigh/` | `../parkour-bench/packages/grok-*` | Grok 4.7 (low, medium, high, xhigh; it has no max) |
