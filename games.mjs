@@ -479,4 +479,8 @@ export const games = [
     slug: 'opus48-high-ultracode',
     pkg: '../parkour-bench/packages/opus48-high-ultracode',
   },
+  {
+    slug: 'deepseek41-flash-low',
+    pkg: '../parkour-bench/packages/deepseek41-flash-low',
+  },
 ];
