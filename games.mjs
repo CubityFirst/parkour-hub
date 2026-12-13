@@ -443,4 +443,8 @@ export const games = [
     slug: 'sonnet-xhigh-ultracode',
     pkg: '../parkour-bench/packages/sonnet-xhigh-ultracode',
   },
+  {
+    slug: 'haiku-max-ultracode',
+    pkg: '../parkour-bench/packages/haiku-max-ultracode',
+  },
 ];
