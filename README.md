@@ -8,7 +8,7 @@ different model:
 | --- | --- | --- |
 | `/fable52-low-ultracode/` | `../parkour-bench/packages/fable52-low-ultracode` | Fable 5.2 (low with Ultracode) |
 | `/opus-low/` … `/opus-max/`, `/opus-low-ultracode/` | `../parkour-bench/packages/opus-*` | Opus 5.5 (low, medium, high, xhigh, max; low also with ultracode) |
-| `/opus5-low/` … `/opus5-max/`, `/opus5-<effort>-ultracode/` | `../parkour-bench/packages/opus5-*` | Opus 5 (low, medium, high, xhigh, max; low, medium and high also with ultracode) |
+| `/opus5-low/` … `/opus5-max/`, `/opus5-<effort>-ultracode/` | `../parkour-bench/packages/opus5-*` | Opus 5 (low, medium, high, xhigh, max; low to xhigh also with ultracode) |
 | `/opus48-low/` … `/opus48-max/`, `/opus48-<effort>-ultracode/` | `../parkour-bench/packages/opus48-*` | Opus 4.8 (low, medium, high, xhigh, max; low to xhigh also with ultracode) |
 | `/opus47-low/` … `/opus47-max/` | `../parkour-bench/packages/opus47-*` | Opus 4.7 (low, medium, high, xhigh, max) |
 | `/opus46-low/` … `/opus46-max/` | `../parkour-bench/packages/opus46-*` | Opus 4.6 (low, medium, high, max; no xhigh level) |
