@@ -419,4 +419,8 @@ export const games = [
     slug: 'qwen4-35b',
     pkg: '../parkour-bench/packages/qwen4-35b',
   },
+  {
+    slug: 'fable52-low-ultracode',
+    pkg: '../parkour-bench/packages/fable52-low-ultracode',
+  },
 ];
