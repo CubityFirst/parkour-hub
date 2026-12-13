@@ -511,4 +511,8 @@ export const games = [
     slug: 'opus5-max-ultracode',
     pkg: '../parkour-bench/packages/opus5-max-ultracode',
   },
+  {
+    slug: 'opus-medium-ultracode',
+    pkg: '../parkour-bench/packages/opus-medium-ultracode',
+  },
 ];
