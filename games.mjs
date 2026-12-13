@@ -475,4 +475,8 @@ export const games = [
     slug: 'deepseek-v4pro-max',
     pkg: '../parkour-bench/packages/deepseek-v4pro-max',
   },
+  {
+    slug: 'opus48-high-ultracode',
+    pkg: '../parkour-bench/packages/opus48-high-ultracode',
+  },
 ];
