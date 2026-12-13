@@ -459,4 +459,8 @@ export const games = [
     slug: 'gemini4-neon-medium',
     pkg: '../parkour-bench/packages/gemini4-neon-medium',
   },
+  {
+    slug: 'gemini4-neon-high',
+    pkg: '../parkour-bench/packages/gemini4-neon-high',
+  },
 ];

@@ -2,6 +2,8 @@
 // keyed by the family name shown on its card. The landing page's release timeline is drawn
 // from this; a family missing here is left off the timeline. `date` is YYYY-MM-DD, or YYYY-MM
 // when only the month is known. Where a limited preview came first, this is the public date.
+// When the games used a dated snapshot (DeepSeek's 0813, 1017...), `version` names it, the
+// timeline label shows it, and `date` is when that snapshot shipped, not the family's first release.
 export const releases = {
   // Anthropic
   'Opus 4.6': { date: '2026-02-05', source: 'https://www.anthropic.com/news/claude-opus-4-6' },
@@ -24,9 +26,12 @@ export const releases = {
   'Gemini 4 Neon': { date: '2026-11-18', source: 'https://www.meshy.ai/blog/gemini-4-neon-release' },
   // xAI
   'Grok 4.7': { date: '2026-09-21', source: 'https://decrypt.co/378824' },
-  // DeepSeek
-  'DeepSeek V4 Pro': { date: '2026-04-24', source: 'https://en.wikipedia.org/wiki/DeepSeek_(chatbot)' },
-  'DeepSeek V4.1 Flash': { date: '2026-09-10', source: 'https://api-docs.deepseek.com/news/news260910/' },
+  // DeepSeek. V4 Pro first shipped 2026-04-24; the 0813 build replaced it in DeepSeek's API on 2026-08-13,
+  // so the October V4 Pro run (OpenCode Go) and the pinned deepseek-v4-pro-0813 runs are 0813.
+  // V4.1 Flash first shipped 2026-09-10; the 1017 build followed on 2026-10-17, and the V4.1 Flash
+  // games (hand-built around 2026-10-20, then OpenCode Go, which labels the model "1017") are 1017.
+  'DeepSeek V4 Pro': { date: '2026-08-13', version: '0813', source: 'https://en.wikipedia.org/wiki/DeepSeek_(chatbot)' },
+  'DeepSeek V4.1 Flash': { date: '2026-10-17', version: '1017', source: 'https://api-docs.deepseek.com/news/news260910/' },
   // Moonshot AI
   'Kimi K2.7 Code': { date: '2026-06-12', source: 'https://www.digitalapplied.com/blog/kimi-k2-7-code-release-open-source-coding-model' },
   'Kimi K3': { date: '2026-07-16', source: 'https://aiseoshift.com/blog/moonshot-ai-kimi-k3-launch/' },

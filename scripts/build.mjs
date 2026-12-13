@@ -219,7 +219,7 @@ const parseDay = (d) => new Date(d.length === 7 ? d + '-15' : d).getTime();
 const dated = families
   .map((f) => ({ f, r: releases[f.model] }))
   .filter(({ r }) => r)
-  .map(({ f, r }) => ({ f, date: r.date, t: parseDay(r.date), company: companyOf(f.games[0]) }));
+  .map(({ f, r }) => ({ f, date: r.date, t: parseDay(r.date), company: companyOf(f.games[0]), label: r.version ? `${f.model} ${r.version}` : f.model }));
 let timeline = '';
 if (dated.length) {
   const first = new Date(Math.min(...dated.map((d) => d.t)));
@@ -250,13 +250,13 @@ if (dated.length) {
       const lines = [];
       const marks = r.map((d) => {
         const x = (pct(d.t) / 100) * TRACK_PX;
-        const w = d.f.model.length * 7.2 + 22;
+        const w = d.label.length * 7.2 + 22;
         const flip = x + w > TRACK_PX;
         const span = flip ? [x - w, x + 6] : [x - 6, x + w];
         let line = lines.findIndex((l) => l.every(([a, b]) => span[1] + 8 <= a || span[0] >= b + 8));
         if (line === -1) line = lines.push([]) - 1;
         lines[line].push(span);
-        return `<a class="mark${flip ? ' flip' : ''}" href="#${modelAnchor(d.f.model)}" style="left:${pct(d.t).toFixed(2)}%;--line:${line}" title="${esc(d.f.model)}, released ${fmt(d.date)}"><span class="dot"></span>${esc(d.f.model)}</a>`;
+        return `<a class="mark${flip ? ' flip' : ''}" href="#${modelAnchor(d.f.model)}" style="left:${pct(d.t).toFixed(2)}%;--line:${line}" title="${esc(d.label)}, released ${fmt(d.date)}"><span class="dot"></span>${esc(d.label)}</a>`;
       });
       return `
         <div class="tl-row" style="--lines:${lines.length}">
