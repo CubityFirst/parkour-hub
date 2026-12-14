@@ -35,6 +35,7 @@ export const releases = {
   // Moonshot AI
   'Kimi K2.7 Code': { date: '2026-06-12', source: 'https://www.digitalapplied.com/blog/kimi-k2-7-code-release-open-source-coding-model' },
   'Kimi K3': { date: '2026-07-16', source: 'https://aiseoshift.com/blog/moonshot-ai-kimi-k3-launch/' },
+  'Kimi K3.1 Pro': { date: '2026-10-23', source: 'https://thenextweb.com/news/moonshot-kimi-k3-1-pro-open-weight-cyber' },
   // Z.ai
   'GLM-5.3-Flash': { date: '2026-08-26', source: 'https://www.marktechpost.com/2026/08/26/z-ai-releases-glm-5-3-flash-a-320b-a18b-natively-multimodal-moe-with-a-1m-token-context/amp/' },
   // Alibaba

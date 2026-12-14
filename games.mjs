@@ -523,4 +523,8 @@ export const games = [
     slug: 'opus-xhigh-ultracode',
     pkg: '../parkour-bench/packages/opus-xhigh-ultracode',
   },
+  {
+    slug: 'kimi-k31-pro-max',
+    pkg: '../parkour-bench/packages/kimi-k31-pro-max',
+  },
 ];
