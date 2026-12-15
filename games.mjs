@@ -531,4 +531,8 @@ export const games = [
     slug: 'opus-max-ultracode',
     pkg: '../parkour-bench/packages/opus-max-ultracode',
   },
+  {
+    slug: 'deepseek41-flash-1214-max',
+    pkg: '../parkour-bench/packages/deepseek41-flash-1214-max',
+  },
 ];

@@ -32,6 +32,8 @@ export const releases = {
   // games (hand-built around 2026-10-20, then OpenCode Go, which labels the model "1017") are 1017.
   'DeepSeek V4 Pro': { date: '2026-08-13', version: '0813', source: 'https://en.wikipedia.org/wiki/DeepSeek_(chatbot)' },
   'DeepSeek V4.1 Flash': { date: '2026-10-17', version: '1017', source: 'https://api-docs.deepseek.com/news/news260910/' },
+  // OpenCode Go serves 1214 under the same model id the 1017 runs used; games built from 2026-12-15 are 1214 and get their own family.
+  'DeepSeek V4.1 Flash 1214': { date: '2026-12-14', source: 'https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control' },
   // Moonshot AI
   'Kimi K2.7 Code': { date: '2026-06-12', source: 'https://www.digitalapplied.com/blog/kimi-k2-7-code-release-open-source-coding-model' },
   'Kimi K3': { date: '2026-07-16', source: 'https://aiseoshift.com/blog/moonshot-ai-kimi-k3-launch/' },
