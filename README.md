@@ -38,6 +38,7 @@ different model:
 | `/kimi-k31-pro-max/` | `../parkour-bench/packages/kimi-k31-pro-max` | Kimi K3.1 Pro (max) |
 | `/deepseek-v4pro-high/`, `/deepseek-v4pro-max/` | `../parkour-bench/packages/deepseek-v4pro-*` | DeepSeek V4 Pro (high, max) |
 | `/minimax-medium/` … `/minimax-max/` | `../parkour-bench/packages/minimax-*` | MiniMax M3.1 Flash (medium, high, xhigh, max) |
+| `/nemotron3-ultra-high/`, `/nemotron3-super-medium/`, `/nemotron35-lightning/` | `../parkour-bench/packages/nemotron*` | Nemotron 3 Ultra (high), Nemotron 3 Super (medium), Nemotron 3.5 Lightning (thinking on; partial: crashes on load) |
 | `/astra-6-3-low/` … `/astra-6-3-persistent/` | `../parkour-bench/packages/astra-{low,medium,high,xhigh,max,persistent}` | GPT-6.3-Astra (low to max, plus persistent); `/astra-low/` and `/astra-high/` redirect here |
 | `/grok-low/` … `/grok-xhigh/` | `../parkour-bench/packages/grok-*` | Grok 4.7 (low, medium, high, xhigh; it has no max) |
 | `/gemini4-neon-low/` … `/gemini4-neon-xhigh/` | `../parkour-bench/packages/gemini4-neon-*` | Gemini 4 Neon (low, medium, high, xhigh) |

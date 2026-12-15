@@ -46,4 +46,8 @@ export const releases = {
   'Qwen4 35B-A3B': { date: '2026-12-03', source: 'https://cellcog.ai/blog/qwen4-35b-a3b/' },
   // MiniMax
   'MiniMax M3.1 Flash': { date: '2026-10-19', source: 'https://gigazine.net/gsc_news/en/20261020-minimax-m3-1-flash/' },
+  // NVIDIA
+  'Nemotron 3 Super': { date: '2026-03-11', source: 'https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16' },
+  'Nemotron 3 Ultra': { date: '2026-06-04', source: 'https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard' },
+  'Nemotron 3.5 Lightning': { date: '2026-08-11', source: 'https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16' },
 };

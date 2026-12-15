@@ -543,4 +543,16 @@ export const games = [
     slug: 'deepseek41-flash-1214-high',
     pkg: '../parkour-bench/packages/deepseek41-flash-1214-high',
   },
+  {
+    slug: 'nemotron3-super-medium',
+    pkg: '../parkour-bench/packages/nemotron3-super-medium',
+  },
+  {
+    slug: 'nemotron3-ultra-high',
+    pkg: '../parkour-bench/packages/nemotron3-ultra-high',
+  },
+  {
+    slug: 'nemotron35-lightning',
+    pkg: '../parkour-bench/packages/nemotron35-lightning',
+  },
 ];

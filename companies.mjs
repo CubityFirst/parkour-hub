@@ -13,6 +13,7 @@ export const companies = [
   { name: 'Z.ai', match: prefix('GLM') },
   { name: 'Alibaba', match: prefix('Qwen') },
   { name: 'MiniMax', match: prefix('MiniMax') },
+  { name: 'NVIDIA', match: prefix('Nemotron') },
 ];
 export const OTHER = 'Other';
 
