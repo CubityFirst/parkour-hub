@@ -535,4 +535,8 @@ export const games = [
     slug: 'deepseek41-flash-1214-max',
     pkg: '../parkour-bench/packages/deepseek41-flash-1214-max',
   },
+  {
+    slug: 'deepseek41-flash-1214-low',
+    pkg: '../parkour-bench/packages/deepseek41-flash-1214-low',
+  },
 ];

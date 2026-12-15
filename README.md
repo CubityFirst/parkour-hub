@@ -26,7 +26,7 @@ different model:
 | `/kimi/` | `games/mirrors-edge-kimi-k3-max` | Kimi K3 (max) |
 | `/deepseek/` | `games/mirrors-edge-deepseek41-flash-high` | DeepSeek V4.1 Flash (high) |
 | `/deepseek41-flash-low/`, `/deepseek41-flash-max/` | `../parkour-bench/packages/deepseek41-flash-{low,max}` | DeepSeek V4.1 Flash (low, max) |
-| `/deepseek41-flash-1214-max/` | `../parkour-bench/packages/deepseek41-flash-1214-*` | DeepSeek V4.1 Flash 1214 (max) |
+| `/deepseek41-flash-1214-low/`, `/deepseek41-flash-1214-max/` | `../parkour-bench/packages/deepseek41-flash-1214-*` | DeepSeek V4.1 Flash 1214 (low, max) |
 | `/luna-low/` | `games/mirrors-edge-luna6-low` | GPT-6-Luna (low) |
 | `/luna-medium/` | `games/mirrors-edge-luna6-medium` | GPT-6-Luna (medium) |
 | `/luna-high/` | `games/mirrors-edge-luna6-high` | GPT-6-Luna (high) |
