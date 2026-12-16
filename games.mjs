@@ -555,4 +555,12 @@ export const games = [
     slug: 'nemotron35-lightning',
     pkg: '../parkour-bench/packages/nemotron35-lightning',
   },
+  {
+    slug: 'glm54-max',
+    pkg: '../parkour-bench/packages/glm54-max',
+  },
+  {
+    slug: 'qwen4-max-xhigh',
+    pkg: '../parkour-bench/packages/qwen4-max-xhigh',
+  },
 ];

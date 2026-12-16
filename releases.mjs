@@ -40,9 +40,11 @@ export const releases = {
   'Kimi K3.1 Pro': { date: '2026-10-23', source: 'https://thenextweb.com/news/moonshot-kimi-k3-1-pro-open-weight-cyber' },
   // Z.ai
   'GLM-5.3-Flash': { date: '2026-08-26', source: 'https://www.marktechpost.com/2026/08/26/z-ai-releases-glm-5-3-flash-a-320b-a18b-natively-multimodal-moe-with-a-1m-token-context/amp/' },
+  'GLM-5.4': { date: '2026-11-23', source: 'https://en.wikipedia.org/wiki/GLM_(AI)' },
   // Alibaba
   'Qwen3.8 Max': { date: '2026-08-03', source: 'https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen3-8-max' },
   'Qwen3.8 Flash': { date: '2026-08-27', source: 'https://www.alizila.com/alibaba-releases-qwen3-8-flash-with-innovative-model-architecture-delivering-optimal-price-performance/' },
+  'Qwen4 Max': { date: '2026-11-16', source: 'https://casrai.org/news/alibaba-qwen4-max-general-release-million-token-context-2026' },
   'Qwen4 35B-A3B': { date: '2026-12-03', source: 'https://cellcog.ai/blog/qwen4-35b-a3b/' },
   // MiniMax
   'MiniMax M3.1 Flash': { date: '2026-10-19', source: 'https://gigazine.net/gsc_news/en/20261020-minimax-m3-1-flash/' },
