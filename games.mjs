@@ -563,4 +563,8 @@ export const games = [
     slug: 'qwen4-max-xhigh',
     pkg: '../parkour-bench/packages/qwen4-max-xhigh',
   },
+  {
+    slug: 'fable52-medium-ultracode',
+    pkg: '../parkour-bench/packages/fable52-medium-ultracode',
+  },
 ];
