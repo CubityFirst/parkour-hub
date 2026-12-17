@@ -130,7 +130,6 @@ function card(f, i) {
         </div>
       </a>`;
   }
-  const picked = f.games.filter((g) => !(g.effort ?? '').endsWith('-ultracode')).at(-1).slug; // start on the highest effort
   for (const g of f.games) {
     const on = `.family:has(#pick-${g.slug}:checked)`;
     variantCss.push(`${on} .v-shot[data-v="${g.slug}"] { display: block; }`);
@@ -144,6 +143,8 @@ function card(f, i) {
   const ucOf = (g) => f.games.find((u) => u.effort === `${g.effort}-ultracode`);
   const bases = f.games.filter((g) => !(g.effort ?? '').endsWith('-ultracode') || !f.games.some((b) => `${b.effort}-ultracode` === g.effort));
   const pairs = bases.map((g) => [g, ucOf(g)]).filter(([, u]) => u);
+  // Start on the highest plain effort; a family with only ultracode builds starts on its last one.
+  const picked = (f.games.filter((g) => !(g.effort ?? '').endsWith('-ultracode')).at(-1) ?? bases.at(-1)).slug;
   const radio = (g, extra = '') =>
     `<input type="radio" name="effort-${i}" id="pick-${g.slug}"${g.slug === picked ? ' checked' : ''}${extra}>`;
   const options = bases
