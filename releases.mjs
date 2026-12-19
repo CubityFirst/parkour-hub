@@ -24,6 +24,7 @@ export const releases = {
   'GPT-6.3-Astra': { date: '2026-12-11', source: 'https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/' },
   // Google
   'Gemini 4 Neon': { date: '2026-11-18', source: 'https://www.meshy.ai/blog/gemini-4-neon-release' },
+  'Gemini Helium': { date: '2026-12-18', source: 'https://docs.cloud.google.com/gemini/platform/models/gemini/helium' },
   // xAI
   'Grok 4.7': { date: '2026-09-21', source: 'https://decrypt.co/378824' },
   // DeepSeek. V4 Pro first shipped 2026-04-24; the 0813 build replaced it in DeepSeek's API on 2026-08-13,

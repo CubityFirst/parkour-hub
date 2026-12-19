@@ -571,4 +571,8 @@ export const games = [
     slug: 'fable52-high-ultracode',
     pkg: '../parkour-bench/packages/fable52-high-ultracode',
   },
+  {
+    slug: 'gemini-helium-low',
+    pkg: '../parkour-bench/packages/gemini-helium-low',
+  },
 ];
