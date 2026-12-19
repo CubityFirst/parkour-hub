@@ -583,4 +583,8 @@ export const games = [
     slug: 'gemini-helium-high',
     pkg: '../parkour-bench/packages/gemini-helium-high',
   },
+  {
+    slug: 'gemini-helium-xhigh',
+    pkg: '../parkour-bench/packages/gemini-helium-xhigh',
+  },
 ];
