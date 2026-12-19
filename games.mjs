@@ -567,4 +567,8 @@ export const games = [
     slug: 'fable52-medium-ultracode',
     pkg: '../parkour-bench/packages/fable52-medium-ultracode',
   },
+  {
+    slug: 'fable52-high-ultracode',
+    pkg: '../parkour-bench/packages/fable52-high-ultracode',
+  },
 ];
