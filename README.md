@@ -9,13 +9,13 @@ different model:
 | `/fable52-low-ultracode/`, `/fable52-medium-ultracode/`, `/fable52-high-ultracode/` | `../parkour-bench/packages/fable52-*-ultracode` | Fable 5.2 (low, medium and high, each with Ultracode) |
 | `/opus-low/` … `/opus-max/`, `/opus-<effort>-ultracode/` | `../parkour-bench/packages/opus-*` | Opus 5.5 (low, medium, high, xhigh, max; each also with ultracode) |
 | `/opus5-low/` … `/opus5-max/`, `/opus5-<effort>-ultracode/` | `../parkour-bench/packages/opus5-*` | Opus 5 (low, medium, high, xhigh, max; each also with ultracode) |
-| `/opus56-low/`, `/opus56-medium/` | `../parkour-bench/packages/opus56-*` | Opus 5.6 (low, medium) |
+| `/opus56-low/`, `/opus56-medium/`, `/opus56-high/` | `../parkour-bench/packages/opus56-*` | Opus 5.6 (low, medium, high) |
 | `/opus48-low/` … `/opus48-max/`, `/opus48-<effort>-ultracode/` | `../parkour-bench/packages/opus48-*` | Opus 4.8 (low, medium, high, xhigh, max; each also with ultracode) |
 | `/opus47-low/` … `/opus47-max/` | `../parkour-bench/packages/opus47-*` | Opus 4.7 (low, medium, high, xhigh, max) |
 | `/opus46-low/` … `/opus46-max/` | `../parkour-bench/packages/opus46-*` | Opus 4.6 (low, medium, high, max; no xhigh level) |
 | `/sonnet-low/` … `/sonnet-max/`, `/sonnet-<effort>-ultracode/` | `../parkour-bench/packages/sonnet-*` | Sonnet 5.5 (low through max, each with and without Ultracode) |
 | `/sonnet5-low/` … `/sonnet5-max/` | `../parkour-bench/packages/sonnet5-*` | Sonnet 5 (low, medium, high, xhigh, max) |
-| `/sonnet56-low/`, `/sonnet56-medium/` | `../parkour-bench/packages/sonnet56-*` | Sonnet 5.6 (low, medium) |
+| `/sonnet56-low/`, `/sonnet56-medium/`, `/sonnet56-high/` | `../parkour-bench/packages/sonnet56-*` | Sonnet 5.6 (low, medium, high) |
 | `/sonnet46-low/` … `/sonnet46-max/` | `../parkour-bench/packages/sonnet46-*` | Sonnet 4.6 (low, medium, high, max; no xhigh level) |
 | `/haiku-low/` … `/haiku-max/`, `/haiku-<effort>-ultracode/` | `../parkour-bench/packages/haiku-*` | Haiku 5.5 (low through max, each with and without Ultracode) |
 | `/astra-med/` | `games/prebuilt/astra-med` | Astra (medium), prebuilt |
