@@ -14,6 +14,7 @@ different model:
 | `/opus46-low/` … `/opus46-max/` | `../parkour-bench/packages/opus46-*` | Opus 4.6 (low, medium, high, max; no xhigh level) |
 | `/sonnet-low/` … `/sonnet-max/`, `/sonnet-<effort>-ultracode/` | `../parkour-bench/packages/sonnet-*` | Sonnet 5.5 (low through max, each with and without Ultracode) |
 | `/sonnet5-low/` … `/sonnet5-max/` | `../parkour-bench/packages/sonnet5-*` | Sonnet 5 (low, medium, high, xhigh, max) |
+| `/sonnet56-low/` | `../parkour-bench/packages/sonnet56-low` | Sonnet 5.6 (low) |
 | `/sonnet46-low/` … `/sonnet46-max/` | `../parkour-bench/packages/sonnet46-*` | Sonnet 4.6 (low, medium, high, max; no xhigh level) |
 | `/haiku-low/` … `/haiku-max/`, `/haiku-<effort>-ultracode/` | `../parkour-bench/packages/haiku-*` | Haiku 5.5 (low through max, each with and without Ultracode) |
 | `/astra-med/` | `games/prebuilt/astra-med` | Astra (medium), prebuilt |

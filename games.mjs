@@ -587,4 +587,8 @@ export const games = [
     slug: 'gemini-helium-xhigh',
     pkg: '../parkour-bench/packages/gemini-helium-xhigh',
   },
+  {
+    slug: 'sonnet56-low',
+    pkg: '../parkour-bench/packages/sonnet56-low',
+  },
 ];

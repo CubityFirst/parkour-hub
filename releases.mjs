@@ -14,6 +14,7 @@ export const releases = {
   'Opus 5': { date: '2026-07-24', source: 'https://www.anthropic.com/news/claude-opus-5' },
   'Opus 5.5': { date: '2026-09-22', source: 'https://www.anthropic.com/claude-opus-5-5' },
   'Sonnet 5.5': { date: '2026-09-28', source: 'https://www.anthropic.com/claude-sonnet-5-5' },
+  'Sonnet 5.6': { date: '2026-12-21', source: 'https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/' },
   'Haiku 5.5': { date: '2026-10-07', source: 'https://www.anthropic.com/claude-haiku-5-5' },
   'Fable 5.2': { date: '2026-11-09', source: 'https://www.macrumors.com/2026/11/09/anthropic-launches-claude-fable-5-2/' },
   // OpenAI. The early "Astra" builds predate GPT-6.2 Astra, so they're taken to be GPT-6 Astra.
