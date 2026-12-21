@@ -599,4 +599,8 @@ export const games = [
     slug: 'sonnet56-medium',
     pkg: '../parkour-bench/packages/sonnet56-medium',
   },
+  {
+    slug: 'opus56-medium',
+    pkg: '../parkour-bench/packages/opus56-medium',
+  },
 ];
