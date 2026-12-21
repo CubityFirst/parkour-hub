@@ -635,4 +635,8 @@ export const games = [
     slug: 'sonnet56-medium-ultracode',
     pkg: '../parkour-bench/packages/sonnet56-medium-ultracode',
   },
+  {
+    slug: 'opus56-medium-ultracode',
+    pkg: '../parkour-bench/packages/opus56-medium-ultracode',
+  },
 ];
