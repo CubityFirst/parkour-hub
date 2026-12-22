@@ -691,4 +691,8 @@ export const games = [
     slug: 'opus45-max',
     pkg: '../parkour-bench/packages/opus45-max',
   },
+  {
+    slug: 'fable52-high',
+    pkg: '../parkour-bench/packages/fable52-high',
+  },
 ];
