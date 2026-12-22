@@ -679,4 +679,8 @@ export const games = [
     slug: 'opus45-high',
     pkg: '../parkour-bench/packages/opus45-high',
   },
+  {
+    slug: 'haiku45',
+    pkg: '../parkour-bench/packages/haiku45',
+  },
 ];
