@@ -667,4 +667,8 @@ export const games = [
     slug: 'fable52-low',
     pkg: '../parkour-bench/packages/fable52-low',
   },
+  {
+    slug: 'fable52-medium',
+    pkg: '../parkour-bench/packages/fable52-medium',
+  },
 ];
