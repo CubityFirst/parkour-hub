@@ -13,7 +13,7 @@ different model:
 | `/opus48-low/` … `/opus48-max/`, `/opus48-<effort>-ultracode/` | `../parkour-bench/packages/opus48-*` | Opus 4.8 (low, medium, high, xhigh, max; each also with ultracode) |
 | `/opus47-low/` … `/opus47-max/` | `../parkour-bench/packages/opus47-*` | Opus 4.7 (low, medium, high, xhigh, max) |
 | `/opus46-low/` … `/opus46-max/` | `../parkour-bench/packages/opus46-*` | Opus 4.6 (low, medium, high, max; no xhigh level) |
-| `/opus45-low/`, `/opus45-high/` | `../parkour-bench/packages/opus45-*` | Opus 4.5 (low, high) |
+| `/opus45-low/`, `/opus45-medium/`, `/opus45-high/` | `../parkour-bench/packages/opus45-*` | Opus 4.5 (low, medium, high) |
 | `/sonnet-low/` … `/sonnet-max/`, `/sonnet-<effort>-ultracode/` | `../parkour-bench/packages/sonnet-*` | Sonnet 5.5 (low through max, each with and without Ultracode) |
 | `/sonnet5-low/` … `/sonnet5-max/` | `../parkour-bench/packages/sonnet5-*` | Sonnet 5 (low, medium, high, xhigh, max) |
 | `/sonnet56-low/` … `/sonnet56-max/`, `/sonnet56-<effort>-ultracode/` | `../parkour-bench/packages/sonnet56-*` | Sonnet 5.6 (low, medium, high, xhigh, max; low, medium, high and xhigh also with Ultracode) |
