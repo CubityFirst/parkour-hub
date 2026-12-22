@@ -7,6 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { companies, companyOf, OTHER } from '../companies.mjs';
 import { games as entries } from '../games.mjs';
+import { mechanics } from '../mechanics.mjs';
 import { releases } from '../releases.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -137,13 +138,37 @@ const facts = (g) => {
   return items.length ? `
           <ul class="facts">${items.join('')}</ul>` : '';
 };
+// How each build plays, from mechanics.mjs: the wording on the cards, then in the filters.
+const plays = {
+  slide: {
+    label: 'Slide', any: 'Any slide',
+    values: { hold: ['Hold', 'Hold to slide'], toggle: ['One press', 'One-press slide'], mixed: ['Mixed', 'Mixed slide'], broken: ['Broken', 'Broken slide'] },
+  },
+  lean: {
+    label: 'Wall lean', any: 'Any wall lean',
+    values: { into: ['Into wall', 'Leans into wall'], away: ['Away', 'Leans away'], varies: ['Varies', 'Lean varies'], none: ['None', 'No wall lean'], broken: ['Broken', 'Broken lean'] },
+  },
+  zipline: { label: 'Zipline', any: 'Any zipline', values: { true: ['Yes', 'Has a zipline'], false: ['No', 'No zipline'] } },
+};
+// undefined means "not checked", which is never shown as "no". An unknown value counts as unchecked.
+const play = (g, field) => {
+  const value = mechanics[g.slug]?.[field];
+  return value != null && Object.hasOwn(plays[field].values, String(value)) ? String(value) : undefined;
+};
+const moves = (g) => `
+          <dl class="moves">${Object.entries(plays).map(([field, { label, values }]) => {
+            const value = play(g, field);
+            const cls = value === undefined ? ' class="unknown"' : value === 'broken' ? ' class="broken"' : '';
+            return `<div><dt>${label}</dt><dd${cls}>${value === undefined ? 'Not checked' : values[value][0]}</dd></div>`;
+          }).join('')}</dl>`;
+const playData = (g) => Object.keys(plays).map((field) => (play(g, field) === undefined ? '' : ` data-${field}="${play(g, field)}"`)).join('');
 const info = (g) => `
           <strong class="title">${esc(g.title)}</strong>
-          <p>${esc(g.blurb)}</p>${facts(g)}
-          <span class="play">Play</span>`;
+          <p>${esc(g.blurb)}</p>${moves(g)}${facts(g)}
+          <span class="play">Play <span aria-hidden="true">→</span></span>`;
 // data-* on each build is what the page's search, filters and comparison read.
 const infoLink = (g) => `
-        <a class="v-info" data-v="${g.slug}" data-effort="${esc(g.effort ?? '')}" data-label="${esc(effortLabel(g.effort))}"${g.status === 'partial' ? ' data-partial' : ''} href="/${g.slug}/">${info(g)}
+        <a class="v-info" data-v="${g.slug}" data-effort="${esc(g.effort ?? '')}" data-label="${esc(effortLabel(g.effort))}"${g.status === 'partial' ? ' data-partial' : ''}${playData(g)} href="/${g.slug}/">${info(g)}
         </a>`;
 // Each picker option reveals its own shot and text; the rules are generated per build.
 const variantCss = [];
@@ -313,17 +338,18 @@ if (dated.length) {
     </section>`;
 }
 const nav = sections.map((s) => `<a href="#${anchor(s.name)}">${esc(s.name)}</a>`).join('')
-  + (timeline ? '<a class="to-timeline" href="#timeline">Timeline</a>' : '');
-// The newest builds by package date, for the lanes in the header. Only packages carry a date.
+  + (timeline ? '<a class="to-end" href="#timeline">Timeline</a>' : '')
+  + `<a${timeline ? '' : ' class="to-end"'} href="#guide">Card guide</a>`;
+// The newest builds by package date, for the strip under the header. Only packages carry a date.
 const LATEST = 4;
 const latest = games
   .filter((g) => g.createdAt && g.status !== 'partial')
   .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
   .slice(0, LATEST)
-  .map((g, i) => `
-          <li style="--i:${i}"><a href="/${g.slug}/">
-            <span class="lane-shot">${shotImg(g, 'eager')}</span>
-            <span class="lane-text"><strong>${esc(g.model)}</strong> <span>${esc([effortLabel(g.effort), fmtDate(g.createdAt)].filter(Boolean).join(', '))}</span></span>
+  .map((g) => `
+          <li><a href="/${g.slug}/">
+            <span class="latest-shot">${shotImg(g, 'eager')}</span>
+            <span class="latest-text"><strong>${esc(g.model)}</strong> ${effortLabel(g.effort) ? `<span>${esc(effortLabel(g.effort))}</span>` : ''}<span>${fmtDate(g.createdAt)}</span></span>
           </a></li>`)
   .join('');
 // The effort filter offers every plain effort level that some build used.
@@ -332,6 +358,21 @@ const effortOptions = [...new Set(games.map((g) => (g.effort ?? '').replace(/-ul
   .sort((a, b) => rank(a) - rank(b))
   .map((e) => `<option value="${esc(e)}">${esc(e)}</option>`)
   .join('');
+// A filter per mechanic, offering only the values some build has.
+const playFilters = Object.entries(plays)
+  .map(([field, { label, any, values }]) => {
+    const used = Object.keys(values).filter((v) => games.some((g) => play(g, field) === v));
+    return used.length ? `
+          <select id="${field}" data-play aria-label="${label}"><option value="">${any}</option>${used.map((v) => `<option value="${v}">${values[v][1]}</option>`).join('')}</select>` : '';
+  })
+  .join('');
+// The header spells its count out: "One brief, thirty-eight runners".
+const words = (n) => {
+  const small = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+  const tens = 'twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+  if (n < 20) return small[n];
+  return n < 100 ? tens[Math.floor(n / 10) - 2] + (n % 10 ? `-${small[n % 10]}` : '') : String(n);
+};
 const indexPath = join(dist, 'index.html');
 writeFileSync(
   indexPath,
@@ -341,6 +382,8 @@ writeFileSync(
     .replace('<!-- TIMELINE -->', timeline)
     .replace('<!-- LATEST -->', latest)
     .replace('<!-- EFFORT-OPTIONS -->', effortOptions)
+    .replace('<!-- PLAY-FILTERS -->', playFilters)
+    .replace('<!-- models-in-words -->', words(families.length))
     .replace('/* VARIANTS */', variantCss.join('\n        '))
     .replaceAll('<!-- count -->', String(games.length))
     .replaceAll('<!-- models -->', String(families.length))
@@ -349,6 +392,22 @@ writeFileSync(
 // Catches wording that `reword` doesn't cover, such as a new manifest naming the inspiring game.
 for (const g of games) {
   if (/mirror['\u2019]?s edge|runner['\u2019]?s? vision/i.test(`${g.title} ${g.blurb}`)) console.warn(`warning: ${g.slug}: card text names the inspiring game`);
+}
+// mechanics.mjs is filled in by hand, so say what it lacks, and what in it can't be used.
+for (const [slug, entry] of Object.entries(mechanics)) {
+  const g = games.find((x) => x.slug === slug);
+  if (!g) { console.warn(`warning: mechanics.mjs: no game called ${slug}`); continue; }
+  for (const [field, value] of Object.entries(entry)) {
+    if (!Object.hasOwn(plays, field)) console.warn(`warning: mechanics.mjs: ${slug}: unknown field ${field}`);
+    else if (value != null && play(g, field) === undefined) console.warn(`warning: mechanics.mjs: ${slug}: unknown ${field} value ${JSON.stringify(value)}`);
+  }
+}
+const unchecked = games
+  .map((g) => [g.slug, Object.keys(plays).filter((field) => play(g, field) === undefined)])
+  .filter(([, missing]) => missing.length);
+if (unchecked.length) {
+  const all = Object.keys(plays).length;
+  console.log(`\nNo mechanics data for ${plural(unchecked.length, 'build')} (add them to mechanics.mjs):\n  ${unchecked.map(([slug, missing]) => (missing.length === all ? slug : `${slug} (${missing.join(', ')})`)).join(', ')}`);
 }
 // /version.json says which build is live: the package version and the commit it was built from.
 const git = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' });

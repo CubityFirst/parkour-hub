@@ -80,9 +80,13 @@ builds are kept in `../parkour-hub-archive/`. The original Opus source is still 
   undated models last. "Latest builds" is the newest four packages by `createdAt`. Cards show the
   build date, number of fix rounds and an "Unfinished" tag (`status: partial`) from the manifest;
   `dir` and `prebuilt` entries have none of these. Verdict notes are never published.
-- Search, the effort filter and the comparison are a small inline script in `site/index.html` that
+- `mechanics.mjs` says how each build plays: slide type, wall-run lean and whether there is a zipline, read
+  from each game's code. Cards, filters and the comparison use it. Anything missing shows as "Not checked",
+  and the build lists the slugs that lack data.
+- Search, the filters and the comparison are a small inline script in `site/index.html` that
   reads the cards themselves. Their state is in the query string (`?q=`, `?effort=`, `?ultracode=1`,
-  `?compare=<slug>,<slug>`), so a view can be linked to. The page still works without JavaScript.
+  `?slide=`, `?lean=`, `?zipline=true|false`, `?compare=<slug>,<slug>`), so a view can be
+  linked to. The page still works without JavaScript.
 - The landing page doesn't use the inspiring game's name or feature names. `reword` in
   `scripts/build.mjs` rewrites one that some blurbs contain, and the build warns about any others.
 - `scripts/build.mjs` runs each project's own Vite with `--base /<slug>/` into
@@ -131,7 +135,10 @@ no localStorage key clash with other packages) and adds or replaces a
 
 **From a source folder:** add an entry to `games.mjs`, and optionally a 640x360 `site/shots/<slug>.webp`
 thumbnail, then rebuild. The landing page's counts, latest builds and filters follow
-`games.mjs` and the manifests, so nothing else needs editing.
+`games.mjs` and the manifests.
+
+**Either way,** add the game's slide type, wall lean and zipline to `mechanics.mjs`, keyed by slug (the
+values are explained at the top of that file). The build lists any slug without them.
 
 Games with the same `model` share one landing-page card, with an effort picker
 (low, medium, high, xhigh, max) that switches its screenshot, text and Play link.
