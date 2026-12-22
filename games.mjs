@@ -707,4 +707,8 @@ export const games = [
     slug: 'fable52-max',
     pkg: '../parkour-bench/packages/fable52-max',
   },
+  {
+    slug: 'sonnet56-max-ultracode',
+    pkg: '../parkour-bench/packages/sonnet56-max-ultracode',
+  },
 ];
