@@ -37,7 +37,7 @@
     a { color: inherit; text-decoration: none; }
     button, input, select { font: inherit; color: inherit; }
     :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-    h1, h2, h3 { font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 1; }
+    h1, h2, h3, h4 { font-family: var(--display); font-weight: 800; font-style: italic; text-transform: uppercase; line-height: 1; }
     .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
     .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     html:not(.js) .needs-js { display: none; }
@@ -134,6 +134,14 @@
     .grid { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
     .company[data-span="2"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .company[data-span="3"] .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    /* A company's model families: small ones share a row, the same way companies do. */
+    .lines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 20px; }
+    .line { min-width: 0; }
+    .line[data-span="2"] { grid-column: span 2; }
+    .line[data-span="3"] { grid-column: 1 / -1; }
+    .line-head { margin: 0 0 12px; font-size: 26px; }
+    .company .line[data-span="1"] .grid { grid-template-columns: minmax(0, 1fr); }
+    .company .line[data-span="2"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .company-head {
       display: flex; align-items: baseline; gap: 4px 14px; flex-wrap: wrap;
       margin-bottom: 18px; padding-bottom: 10px; border-bottom: 3px solid var(--ink);
@@ -319,7 +327,7 @@
       .panel.open { display: flex; }
       .sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .company[data-span="2"], .company[data-span="3"] { grid-column: 1 / -1; }
-      .company[data-span="3"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .company[data-span="3"] .grid, .lines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .notes section:last-child { grid-column: 1 / -1; }
     }
@@ -339,7 +347,8 @@
       .latest a:focus-visible { outline-offset: -2px; }
       .sections { grid-template-columns: minmax(0, 1fr); }
       .company, .company[data-span] { grid-column: 1 / -1; padding-top: 36px; }
-      .company[data-span] .grid { grid-template-columns: minmax(0, 1fr); }
+      .company[data-span] .grid, .company .line[data-span] .grid, .lines { grid-template-columns: minmax(0, 1fr); }
+      .line, .line[data-span] { grid-column: 1 / -1; }
       .filters { gap: 0 10px; }
       .filters input[type="search"] { flex: 1 1 0; }
       .filters input[type="search"], .filters select { font-size: 16px; }
@@ -519,7 +528,7 @@
         const show = hits.find((b) => b.slug === c.picked) ?? hits.find((b) => b.radio?.defaultChecked) ?? plain.at(-1) ?? hits.at(-1);
         if (show.radio) show.radio.checked = true;
       }
-      for (const s of sections) s.hidden = !s.querySelector('.card:not([hidden])');
+      for (const s of [...document.querySelectorAll('.line'), ...sections]) s.hidden = !s.querySelector('.card:not([hidden])');
       $('none').hidden = models > 0;
       $('reset').hidden = !active() && !q.value.trim();
       for (const s of [effort, ...plays]) s.classList.toggle('on', Boolean(s.value));

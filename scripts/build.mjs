@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { companies, companyOf, OTHER } from '../companies.mjs';
+import { companies, companyOf, lineOf, OTHER } from '../companies.mjs';
 import { games as entries } from '../games.mjs';
 import { mechanics } from '../mechanics.mjs';
 import { releases } from '../releases.mjs';
@@ -174,17 +174,17 @@ const infoLink = (g) => `
 const variantCss = [];
 const modelAnchor = (model) => 'model-' + model.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const compareButton = '<button class="compare-add" type="button" aria-pressed="false">Compare</button>';
-const cardHead = (f) => `
-          <h3 class="model">${esc(f.model)}</h3>${releases[f.model] ? `
+const cardHead = (f, h) => `
+          <${h} class="model">${esc(f.model)}</${h}>${releases[f.model] ? `
           <div class="released">Released ${fmtDate(releases[f.model].date)}</div>` : ''}`;
-function card(f, i) {
+function card(f, i, h = 'h3') {
   const attrs = `id="${modelAnchor(f.model)}" data-model="${esc(f.model)}" data-company="${esc(companyOf(f.games[0]))}"`;
   if (f.games.length === 1) {
     const [g] = f.games;
     return `
       <article class="card" ${attrs}>
         <div class="shot"><a class="v-shot" data-v="${g.slug}" href="/${g.slug}/" tabindex="-1" aria-hidden="true">${shotImg(g)}</a></div>
-        <div class="body">${cardHead(f)}
+        <div class="body">${cardHead(f, h)}
           <div class="only-effort">${esc(effortLabel(g.effort) ? `${effortLabel(g.effort)} effort only` : 'No effort setting')}</div>${infoLink(g)}
           ${compareButton}
         </div>
@@ -239,7 +239,7 @@ function card(f, i) {
   return `
       <article class="card family" ${attrs}>
         <div class="shot">${shots}</div>
-        <div class="body">${cardHead(f)}
+        <div class="body">${cardHead(f, h)}
           <fieldset class="efforts">
             <legend>${esc(f.model)} effort level</legend>${options}
           </fieldset>${toggle}${infos}
@@ -248,7 +248,7 @@ function card(f, i) {
       </article>`;
 }
 
-// One section per company, in companies.mjs order, newest release first inside; families with no
+// One section per company, in companies.mjs order, newest release first inside; models with no
 // known release date go last, in games.mjs order.
 // data-span lets small companies share a row of the page grid (see .sections in site/index.html).
 const sections = [...companies.map((c) => c.name), OTHER]
@@ -260,18 +260,41 @@ const sections = [...companies.map((c) => c.name), OTHER]
   }))
   .filter((s) => s.families.length);
 const anchor = (name) => 'co-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Within a company, versions of one model family (every Opus, every Sonnet...) sit together under
+// their own heading. Families follow their newest release, and so do the models inside them. A
+// company where no family has two models keeps one plain grid.
+const linesOf = (s) => {
+  const lines = [];
+  for (const f of s.families) {
+    const name = lineOf(f.games[0]);
+    const line = lines.find((l) => l.name === name);
+    if (line) line.families.push(f);
+    else lines.push({ name, families: [f] });
+  }
+  return lines.length > 1 && lines.some((l) => l.families.length > 1) ? lines : null;
+};
 let n = 0;
+const grid = (list, h) => `<div class="grid">${list.map((f) => card(f, n++, h)).join('')}
+      </div>`;
 const cards = sections
   .map((s) => {
     const builds = s.families.reduce((sum, f) => sum + f.games.length, 0);
+    const lines = linesOf(s);
+    const body = lines
+      ? `<div class="lines">${lines.map((l) => `
+      <div class="line" data-span="${Math.min(l.families.length, 3)}">
+        <h3 class="line-head">${esc(l.name)}</h3>
+        ${grid(l.families, 'h4')}
+      </div>`).join('')}
+      </div>`
+      : grid(s.families);
     return `
     <section class="company" id="${anchor(s.name)}" aria-labelledby="${anchor(s.name)}-h" data-span="${Math.min(s.families.length, 3)}">
       <div class="company-head">
         <h2 id="${anchor(s.name)}-h">${esc(s.name)}</h2>
         <span>${plural(s.families.length, 'model')} · ${plural(builds, 'build')}</span>
       </div>
-      <div class="grid">${s.families.map((f) => card(f, n++)).join('')}
-      </div>
+      ${body}
     </section>`;
   })
   .join('');
