@@ -177,6 +177,7 @@ const compareButton = '<button class="compare-add" type="button" aria-pressed="f
 const cardHead = (f, h) => `
           <${h} class="model">${esc(f.model)}</${h}>${releases[f.model] ? `
           <div class="released">Released ${fmtDate(releases[f.model].date)}</div>` : ''}`;
+const topBuild = (f) => f.games.filter((g) => !(g.effort ?? '').endsWith('-ultracode')).at(-1) ?? f.games.at(-1);
 function card(f, i, h = 'h3') {
   const attrs = `id="${modelAnchor(f.model)}" data-model="${esc(f.model)}" data-company="${esc(companyOf(f.games[0]))}"`;
   if (f.games.length === 1) {
@@ -204,7 +205,7 @@ function card(f, i, h = 'h3') {
   const bases = f.games.filter((g) => !(g.effort ?? '').endsWith('-ultracode') || !f.games.some((b) => `${b.effort}-ultracode` === g.effort));
   const pairs = bases.map((g) => [g, ucOf(g)]).filter(([, u]) => u);
   // Start on the highest plain effort; a family with only ultracode builds starts on its last one.
-  const picked = (f.games.filter((g) => !(g.effort ?? '').endsWith('-ultracode')).at(-1) ?? bases.at(-1)).slug;
+  const picked = topBuild(f).slug;
   const radio = (g, extra = '') =>
     `<input type="radio" name="effort-${i}" id="pick-${g.slug}"${g.slug === picked ? ' checked' : ''}${extra}>`;
   const options = bases
@@ -248,7 +249,7 @@ function card(f, i, h = 'h3') {
       </article>`;
 }
 
-// One section per company, in companies.mjs order, newest release first inside; models with no
+// One section per company, in companies.mjs order, oldest release first inside; models with no
 // known release date go last, in games.mjs order.
 // data-span lets small companies share a row of the page grid (see .sections in site/index.html).
 const sections = [...companies.map((c) => c.name), OTHER]
@@ -256,12 +257,12 @@ const sections = [...companies.map((c) => c.name), OTHER]
     name,
     families: families
       .filter((f) => companyOf(f.games[0]) === name)
-      .sort((a, b) => (releases[b.model]?.date ?? '').localeCompare(releases[a.model]?.date ?? '')),
+      .sort((a, b) => (releases[a.model]?.date ?? '9999').localeCompare(releases[b.model]?.date ?? '9999')),
   }))
   .filter((s) => s.families.length);
 const anchor = (name) => 'co-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Within a company, versions of one model family (every Opus, every Sonnet...) sit together under
-// their own heading. Families follow their newest release, and so do the models inside them. A
+// their own heading. Families run in order of their first release, and models oldest to newest inside them. A
 // company where no family has two models keeps one plain grid.
 const linesOf = (s) => {
   const lines = [];
@@ -363,16 +364,17 @@ if (dated.length) {
 const nav = sections.map((s) => `<a href="#${anchor(s.name)}">${esc(s.name)}</a>`).join('')
   + (timeline ? '<a class="to-end" href="#timeline">Timeline</a>' : '')
   + `<a${timeline ? '' : ' class="to-end"'} href="#guide">Card guide</a>`;
-// The newest builds by package date, for the strip under the header. Only packages carry a date.
-const LATEST = 4;
-const latest = games
-  .filter((g) => g.createdAt && g.status !== 'partial')
-  .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-  .slice(0, LATEST)
-  .map((g) => `
-          <li><a href="/${g.slug}/">
-            <span class="latest-shot">${shotImg(g, 'eager')}</span>
-            <span class="latest-text"><strong>${esc(g.model)}</strong> ${effortLabel(g.effort) ? `<span>${esc(effortLabel(g.effort))}</span>` : ''}<span>${fmtDate(g.createdAt)}</span></span>
+// The newest models by public release date, for the strip under the header. Each links to its card,
+// where every effort level can be played, and shows the build that card opens on.
+const NEWEST = 4;
+const newest = families
+  .filter((f) => releases[f.model])
+  .sort((a, b) => releases[b.model].date.localeCompare(releases[a.model].date))
+  .slice(0, NEWEST)
+  .map((f) => `
+          <li><a href="#${modelAnchor(f.model)}">
+            <span class="latest-shot">${shotImg(topBuild(f), 'eager')}</span>
+            <span class="latest-text"><strong>${esc(f.model)}</strong> <span>${esc(companyOf(f.games[0]))}</span><span>${fmtDate(releases[f.model].date)}</span></span>
           </a></li>`)
   .join('');
 // The effort filter offers every plain effort level that some build used.
@@ -403,7 +405,7 @@ writeFileSync(
     .replace('<!-- GAMES -->', cards)
     .replace('<!-- COMPANY-NAV -->', nav)
     .replace('<!-- TIMELINE -->', timeline)
-    .replace('<!-- LATEST -->', latest)
+    .replace('<!-- NEWEST -->', newest)
     .replace('<!-- EFFORT-OPTIONS -->', effortOptions)
     .replace('<!-- PLAY-FILTERS -->', playFilters)
     .replace('<!-- models-in-words -->', words(families.length))

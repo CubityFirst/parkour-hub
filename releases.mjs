@@ -6,6 +6,8 @@
 // timeline label shows it, and `date` is when that snapshot shipped, not the family's first release.
 export const releases = {
   // Anthropic
+  'Haiku 4.5': { date: '2025-10-15', source: 'https://www.anthropic.com/news/claude-haiku-4-5' },
+  'Opus 4.5': { date: '2025-11-24', source: 'https://www.anthropic.com/news/claude-opus-4-5' },
   'Opus 4.6': { date: '2026-02-05', source: 'https://www.anthropic.com/news/claude-opus-4-6' },
   'Sonnet 4.6': { date: '2026-02-17', source: 'https://en.wikipedia.org/wiki/Claude_(language_model)' },
   'Opus 4.7': { date: '2026-04-16', source: 'https://www.anthropic.com/news/claude-opus-4-7' },

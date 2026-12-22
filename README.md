@@ -77,8 +77,9 @@ builds are kept in `../parkour-hub-archive/`. The original Opus source is still 
   share a card with an effort picker. A new company only needs a line there; an entry
   can also set `company` directly. Unmatched models go under "Other".
 - On the landing page, cards are grouped by model family within a company (`lines` in
-  `companies.mjs`: every Opus together, every Sonnet together), newest release first (`releases.mjs`),
-  with undated models last. A new family needs adding to `lines`. "Latest builds" is the newest four packages by `createdAt`. Cards show the
+  `companies.mjs`: every Opus together, every Sonnet together), oldest release first (`releases.mjs`),
+  with undated models last. A new family needs adding to `lines`. "Newest models" is the four most
+  recent releases, linking to their cards. Cards show the
   build date, number of fix rounds and an "Unfinished" tag (`status: partial`) from the manifest;
   `dir` and `prebuilt` entries have none of these. Verdict notes are never published.
 - `mechanics.mjs` says how each build plays: slide type, wall-run lean and whether there is a zipline, read
@@ -135,7 +136,7 @@ no localStorage key clash with other packages) and adds or replaces a
 `manifest.json`. Any of those fields set on the entry override the manifest.
 
 **From a source folder:** add an entry to `games.mjs`, and optionally a 640x360 `site/shots/<slug>.webp`
-thumbnail, then rebuild. The landing page's counts, latest builds and filters follow
+thumbnail, then rebuild. The landing page's counts, newest models and filters follow
 `games.mjs` and the manifests.
 
 **Either way,** add the game's slide type, wall lean and zipline to `mechanics.mjs`, keyed by slug (the
