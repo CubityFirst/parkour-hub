@@ -6,7 +6,7 @@ different model:
 
 | Path | Project folder | Model |
 | --- | --- | --- |
-| `/fable52-low/`, `/fable52-medium/`, `/fable52-high/`, `/fable52-<effort>-ultracode/` | `../parkour-bench/packages/fable52-*` | Fable 5.2 (low, medium and high, each with and without Ultracode) |
+| `/fable52-low/`, `/fable52-medium/`, `/fable52-high/`, `/fable52-<effort>-ultracode/` | `../parkour-bench/packages/fable52-*` | Fable 5.2 (low, medium and high, each with and without Ultracode; xhigh with Ultracode) |
 | `/opus-low/` … `/opus-max/`, `/opus-<effort>-ultracode/` | `../parkour-bench/packages/opus-*` | Opus 5.5 (low, medium, high, xhigh, max; each also with ultracode) |
 | `/opus5-low/` … `/opus5-max/`, `/opus5-<effort>-ultracode/` | `../parkour-bench/packages/opus5-*` | Opus 5 (low, medium, high, xhigh, max; each also with ultracode) |
 | `/opus56-low/` … `/opus56-max/`, `/opus56-<effort>-ultracode/` | `../parkour-bench/packages/opus56-*` | Opus 5.6 (low, medium, high, xhigh, max; all five also with Ultracode) |
