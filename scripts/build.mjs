@@ -19,7 +19,7 @@ const games = entries
     const pkg = resolve(root, g.pkg);
     const m = JSON.parse(readFileSync(join(pkg, 'manifest.json'), 'utf8'));
     // Fields set in games.mjs win, so a card's text can be overridden without repackaging.
-    return { model: m.model.family, effort: m.model.effort, title: m.title, blurb: m.blurb, status: m.status, ...g, pkg };
+    return { model: m.model.family, effort: m.model.effort, title: m.title, blurb: m.blurb, status: m.status, createdAt: m.createdAt, fixRounds: m.fixRounds?.length, ...g, pkg };
   })
   .filter((g) => g.status !== 'failed');
 
@@ -107,28 +107,63 @@ for (const g of games) {
 }
 for (const f of families) f.games.sort((a, b) => rank(a.effort) - rank(b.effort));
 
-const shotImg = (g) =>
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const fmtDate = (d) => {
+  const [y, m, day] = d.slice(0, 10).split('-').map(Number);
+  return day ? `${day} ${months[m - 1]} ${y}` : `${months[m - 1]} ${y}`;
+};
+const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+// Some manifests' blurbs borrow a feature name from the game that inspired the brief. The hub
+// doesn't use that game's vocabulary, so it's reworded here; the packages stay as they are.
+const reword = (text) => text
+  .replace(/\bRunner['\u2019]?s? Vision(?=\s+[a-z])(?!\s+(?:and|or|with|on|in|for|to)\b)\s+/gi, '')
+  .replace(/\bRunner['\u2019]?s? Vision\b/gi, (m, at) => (at ? 'route highlighting' : 'Route highlighting'))
+  .replace(/^[a-z]/, (c) => c.toUpperCase());
+for (const g of games) g.blurb = reword(g.blurb);
+
+const shotImg = (g, loading = 'lazy') =>
   existsSync(join(dist, 'shots', `${g.slug}.webp`))
-    ? `<img src="/shots/${g.slug}.webp" alt="" loading="lazy" width="640" height="360">`
+    ? `<img src="/shots/${g.slug}.webp" alt="" loading="${loading}" decoding="async" width="640" height="360">`
     : '';
+// "xhigh-ultracode" reads as "xhigh + Ultracode"; "default" means the model has no effort setting.
+const effortLabel = (e) => (!e || e === 'default' ? '' : e.replace(/-ultracode$/, ' + Ultracode'));
+// Facts come straight from the manifest. Games without one (dir and prebuilt entries) show none.
+const facts = (g) => {
+  const items = [
+    g.status === 'partial' && '<li class="partial">Unfinished</li>',
+    g.createdAt && `<li>Built <time datetime="${g.createdAt.slice(0, 10)}">${fmtDate(g.createdAt)}</time></li>`,
+    g.fixRounds !== undefined && `<li>${g.fixRounds ? plural(g.fixRounds, 'fix round') : 'No fix rounds'}</li>`,
+  ].filter(Boolean);
+  return items.length ? `
+          <ul class="facts">${items.join('')}</ul>` : '';
+};
 const info = (g) => `
-          <h3>${esc(g.title)}</h3>
-          <p>${esc(g.blurb)}</p>
-          <span class="play">Play <span aria-hidden="true">&rarr;</span></span>`;
+          <strong class="title">${esc(g.title)}</strong>
+          <p>${esc(g.blurb)}</p>${facts(g)}
+          <span class="play">Play</span>`;
+// data-* on each build is what the page's search, filters and comparison read.
+const infoLink = (g) => `
+        <a class="v-info" data-v="${g.slug}" data-effort="${esc(g.effort ?? '')}" data-label="${esc(effortLabel(g.effort))}"${g.status === 'partial' ? ' data-partial' : ''} href="/${g.slug}/">${info(g)}
+        </a>`;
 // Each picker option reveals its own shot and text; the rules are generated per build.
 const variantCss = [];
 const modelAnchor = (model) => 'model-' + model.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const compareButton = '<button class="compare-add" type="button" aria-pressed="false">Compare</button>';
+const cardHead = (f) => `
+          <h3 class="model">${esc(f.model)}</h3>${releases[f.model] ? `
+          <div class="released">Released ${fmtDate(releases[f.model].date)}</div>` : ''}`;
 function card(f, i) {
-  const num = `<span class="num">${String(i + 1).padStart(2, '0')}</span>`;
+  const attrs = `id="${modelAnchor(f.model)}" data-model="${esc(f.model)}" data-company="${esc(companyOf(f.games[0]))}"`;
   if (f.games.length === 1) {
     const [g] = f.games;
     return `
-      <a class="card" id="${modelAnchor(g.model)}" href="/${g.slug}/">
-        <div class="shot">${shotImg(g)}${num}</div>
-        <div class="body">
-          <div class="model">${esc(g.model)}${g.effort ? ` <span>${esc(g.effort)}</span>` : ''}</div>${info(g)}
+      <article class="card" ${attrs}>
+        <div class="shot"><a class="v-shot" data-v="${g.slug}" href="/${g.slug}/" tabindex="-1" aria-hidden="true">${shotImg(g)}</a></div>
+        <div class="body">${cardHead(f)}
+          <div class="only-effort">${esc(effortLabel(g.effort) ? `${effortLabel(g.effort)} effort only` : 'No effort setting')}</div>${infoLink(g)}
+          ${compareButton}
         </div>
-      </a>`;
+      </article>`;
   }
   for (const g of f.games) {
     const on = `.family:has(#pick-${g.slug}:checked)`;
@@ -175,28 +210,31 @@ function card(f, i) {
             <span class="uc-na">${knob} <small>not run at this effort</small></span>
           </div>`
     : '';
-  const infos = f.games.map((g) => `
-        <a class="v-info" data-v="${g.slug}" href="/${g.slug}/">${info(g)}
-        </a>`).join('');
+  const infos = f.games.map(infoLink).join('');
   return `
-      <article class="card family" id="${modelAnchor(f.model)}">
-        <div class="shot">${shots}${num}</div>
-        <div class="body">
-          <div class="model">${esc(f.model)}</div>
+      <article class="card family" ${attrs}>
+        <div class="shot">${shots}</div>
+        <div class="body">${cardHead(f)}
           <fieldset class="efforts">
             <legend>${esc(f.model)} effort level</legend>${options}
           </fieldset>${toggle}${infos}
+          ${compareButton}
         </div>
       </article>`;
 }
 
-// One section per company, in companies.mjs order; families keep their games.mjs order inside.
+// One section per company, in companies.mjs order, newest release first inside; families with no
+// known release date go last, in games.mjs order.
 // data-span lets small companies share a row of the page grid (see .sections in site/index.html).
 const sections = [...companies.map((c) => c.name), OTHER]
-  .map((name) => ({ name, families: families.filter((f) => companyOf(f.games[0]) === name) }))
+  .map((name) => ({
+    name,
+    families: families
+      .filter((f) => companyOf(f.games[0]) === name)
+      .sort((a, b) => (releases[b.model]?.date ?? '').localeCompare(releases[a.model]?.date ?? '')),
+  }))
   .filter((s) => s.families.length);
 const anchor = (name) => 'co-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
 let n = 0;
 const cards = sections
   .map((s) => {
@@ -228,11 +266,6 @@ if (dated.length) {
   const start = Date.UTC(first.getUTCFullYear(), first.getUTCMonth() - 1, 1);
   const end = Date.UTC(last.getUTCFullYear(), last.getUTCMonth() + 2, 1);
   const pct = (t) => ((t - start) / (end - start)) * 100;
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const fmt = (d) => {
-    const [y, m, day] = d.split('-').map(Number);
-    return day ? `${day} ${months[m - 1]} ${y}` : `${months[m - 1]} ${y}`;
-  };
   const ticks = [];
   const years = [];
   for (let y = new Date(start).getUTCFullYear(), m = new Date(start).getUTCMonth(); Date.UTC(y, m, 1) <= end; m++) {
@@ -240,7 +273,7 @@ if (dated.length) {
     const t = Date.UTC(y, m, 1);
     if (t > end) break;
     if (m === 0) years.push(`<span style="left:${pct(t).toFixed(2)}%"></span>`);
-    if (m % 3 === 0) ticks.push(`<span class="tick${m === 0 ? ' year' : ''}" style="left:${pct(t).toFixed(2)}%">${m === 0 ? y : months[m]}</span>`);
+    if (m % 3 === 0) ticks.push(`<span class="tick${m === 0 ? ' year' : ''}${pct(t) < 2 ? ' start' : ''}" style="left:${pct(t).toFixed(2)}%">${m === 0 ? y : months[m]}</span>`);
   }
   const rows = [...companies.map((c) => c.name), OTHER]
     .map((name) => dated.filter((d) => d.company === name).sort((a, b) => a.t - b.t))
@@ -257,7 +290,7 @@ if (dated.length) {
         let line = lines.findIndex((l) => l.every(([a, b]) => span[1] + 8 <= a || span[0] >= b + 8));
         if (line === -1) line = lines.push([]) - 1;
         lines[line].push(span);
-        return `<a class="mark${flip ? ' flip' : ''}" href="#${modelAnchor(d.f.model)}" style="left:${pct(d.t).toFixed(2)}%;--line:${line}" title="${esc(d.label)}, released ${fmt(d.date)}"><span class="dot"></span>${esc(d.label)}</a>`;
+        return `<a class="mark${flip ? ' flip' : ''}" href="#${modelAnchor(d.f.model)}" style="left:${pct(d.t).toFixed(2)}%;--line:${line}" title="${esc(d.label)}, released ${fmtDate(d.date)}"><span class="dot"></span>${esc(d.label)}</a>`;
       });
       return `
         <div class="tl-row" style="--lines:${lines.length}">
@@ -266,12 +299,12 @@ if (dated.length) {
         </div>`;
     });
   timeline = `
-    <section class="timeline" aria-labelledby="timeline-h">
+    <section class="timeline" id="timeline" aria-labelledby="timeline-h">
       <div class="timeline-head">
         <h2 id="timeline-h">Release timeline</h2>
-        <span>When each model became publicly available. Click one to jump to its card.</span>
+        <p>When each model became publicly available. Pick one to jump to its card.</p>
       </div>
-      <div class="timeline-scroll">
+      <div class="timeline-scroll" tabindex="0" role="group" aria-label="Release timeline, scrolls sideways">
         <div class="timeline-track">
           <div class="tl-years" aria-hidden="true">${years.join('')}</div>${rows.join('')}
           <div class="tl-row tl-axis"><div class="tl-company"></div><div class="tl-ticks">${ticks.join('')}</div></div>
@@ -279,11 +312,26 @@ if (dated.length) {
       </div>
     </section>`;
 }
-const nav = sections.map((s) => `<a href="#${anchor(s.name)}">${esc(s.name)}</a>`).join('');
-const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
-const tens = ['', '', 'twenty', 'thirty'];
-const word = (n) => words[n] ?? (n < 40 ? tens[Math.floor(n / 10)] + (n % 10 ? `-${words[n % 10]}` : '') : String(n));
-const cap = (s) => s[0].toUpperCase() + s.slice(1);
+const nav = sections.map((s) => `<a href="#${anchor(s.name)}">${esc(s.name)}</a>`).join('')
+  + (timeline ? '<a class="to-timeline" href="#timeline">Timeline</a>' : '');
+// The newest builds by package date, for the lanes in the header. Only packages carry a date.
+const LATEST = 4;
+const latest = games
+  .filter((g) => g.createdAt && g.status !== 'partial')
+  .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  .slice(0, LATEST)
+  .map((g, i) => `
+          <li style="--i:${i}"><a href="/${g.slug}/">
+            <span class="lane-shot">${shotImg(g, 'eager')}</span>
+            <span class="lane-text"><strong>${esc(g.model)}</strong> <span>${esc([effortLabel(g.effort), fmtDate(g.createdAt)].filter(Boolean).join(', '))}</span></span>
+          </a></li>`)
+  .join('');
+// The effort filter offers every plain effort level that some build used.
+const effortOptions = [...new Set(games.map((g) => (g.effort ?? '').replace(/-ultracode$/, '')))]
+  .filter((e) => e && e !== 'default')
+  .sort((a, b) => rank(a) - rank(b))
+  .map((e) => `<option value="${esc(e)}">${esc(e)}</option>`)
+  .join('');
 const indexPath = join(dist, 'index.html');
 writeFileSync(
   indexPath,
@@ -291,13 +339,17 @@ writeFileSync(
     .replace('<!-- GAMES -->', cards)
     .replace('<!-- COMPANY-NAV -->', nav)
     .replace('<!-- TIMELINE -->', timeline)
+    .replace('<!-- LATEST -->', latest)
+    .replace('<!-- EFFORT-OPTIONS -->', effortOptions)
     .replace('/* VARIANTS */', variantCss.join('\n        '))
-    .replaceAll('<!-- count -->', word(games.length))
-    .replaceAll('<!-- Count -->', cap(word(games.length)))
-    .replaceAll('<!-- models -->', word(families.length))
-    .replaceAll('<!-- Models -->', cap(word(families.length)))
-    .replaceAll('<!-- companies -->', word(sections.length)),
+    .replaceAll('<!-- count -->', String(games.length))
+    .replaceAll('<!-- models -->', String(families.length))
+    .replaceAll('<!-- companies -->', String(sections.length)),
 );
+// Catches wording that `reword` doesn't cover, such as a new manifest naming the inspiring game.
+for (const g of games) {
+  if (/mirror['\u2019]?s edge|runner['\u2019]?s? vision/i.test(`${g.title} ${g.blurb}`)) console.warn(`warning: ${g.slug}: card text names the inspiring game`);
+}
 // /version.json says which build is live: the package version and the commit it was built from.
 const git = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' });
 writeFileSync(

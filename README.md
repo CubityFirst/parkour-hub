@@ -76,6 +76,15 @@ builds are kept in `../parkour-hub-archive/`. The original Opus source is still 
   company, in that file's order, with jump links at the top. Builds of the same model
   share a card with an effort picker. A new company only needs a line there; an entry
   can also set `company` directly. Unmatched models go under "Other".
+- On the landing page, cards run newest release first within a company (`releases.mjs`), with
+  undated models last. "Latest builds" is the newest four packages by `createdAt`. Cards show the
+  build date, number of fix rounds and an "Unfinished" tag (`status: partial`) from the manifest;
+  `dir` and `prebuilt` entries have none of these. Verdict notes are never published.
+- Search, the effort filter and the comparison are a small inline script in `site/index.html` that
+  reads the cards themselves. Their state is in the query string (`?q=`, `?effort=`, `?ultracode=1`,
+  `?compare=<slug>,<slug>`), so a view can be linked to. The page still works without JavaScript.
+- The landing page doesn't use the inspiring game's name or feature names. `reword` in
+  `scripts/build.mjs` rewrites one that some blurbs contain, and the build warns about any others.
 - `scripts/build.mjs` runs each project's own Vite with `--base /<slug>/` into
   `dist/<slug>/`, then copies `site/` into `dist/` and injects the game cards.
   The game source folders are not modified.
@@ -121,8 +130,8 @@ no localStorage key clash with other packages) and adds or replaces a
 `manifest.json`. Any of those fields set on the entry override the manifest.
 
 **From a source folder:** add an entry to `games.mjs`, and optionally a 640x360 `site/shots/<slug>.webp`
-thumbnail, then rebuild. The landing page's counts and card numbers follow
-`games.mjs`, so nothing else needs editing.
+thumbnail, then rebuild. The landing page's counts, latest builds and filters follow
+`games.mjs` and the manifests, so nothing else needs editing.
 
 Games with the same `model` share one landing-page card, with an effort picker
 (low, medium, high, xhigh, max) that switches its screenshot, text and Play link.

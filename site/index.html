@@ -3,310 +3,555 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e2231a">
-  <meta name="description" content="<!-- Count --> first-person rooftop parkour games built from the same brief by <!-- models --> AI models. Pick a runner.">
+  <meta name="theme-color" content="#07383c">
+  <meta name="description" content="<!-- count --> first-person rooftop parkour games built from the same brief by <!-- models --> AI models. Pick a runner.">
   <title>Rooftop Flow: Pick a Runner</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e2231a'/%3E%3Cpath d='M14 50L34 14h8L22 50z M34 50l10-18h8L42 50z' fill='white'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2307383c'/%3E%3Cpath d='M8 22h20M8 36h30M8 50h40' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M30 14l26 42' stroke='%23ffb71b' stroke-width='8'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:ital,wght@1,800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+  <script>document.documentElement.classList.add('js')</script>
   <style>
+    /* An athletics track: every model runs the same course in its own lane. Petrol surface,
+       white lane lines, marigold for the one thing to act on. */
     :root {
-      --red: #e2231a;
-      --ink: #111214;
-      --muted: #5d6168;
-      --line: #e3e5e8;
-      --paper: #f6f7f8;
+      --deep: #07383c;
+      --track: #0c4f54;
+      --sun: #ffb71b;
+      --ink: #0b2225;
+      --muted: #49605f;
+      --line: #cbd8d5;
+      --paper: #ebf1ef;
       --card: #ffffff;
-      --sky: linear-gradient(160deg, #dfe9f2 0%, #f4f7fa 55%, #ffffff 100%);
+      --lane: rgba(255, 255, 255, .42);
+      --on-track: #cfe2e0;
+      --wide: "Archivo", "Segoe UI", system-ui, sans-serif;
+      --bar: 118px;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 16px); }
     body {
-      font-family: "Barlow", "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: var(--ink);
-      background: var(--paper);
+      font: 400 16px/1.5 "Archivo", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink); background: var(--paper);
       -webkit-font-smoothing: antialiased;
     }
+    ::selection { background: var(--sun); color: var(--ink); }
     a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--track); outline-offset: 3px; }
+    header :focus-visible, .timeline :focus-visible, .tray :focus-visible { outline-color: var(--sun); }
+    h1, h2, h3 { font-family: var(--wide); font-stretch: 125%; font-weight: 800; text-wrap: balance; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    html:not(.js) .needs-js { display: none; }
 
-    header {
-      position: relative;
-      overflow: hidden;
-      background: var(--sky);
-      border-bottom: 1px solid var(--line);
+    /* Header: the newest builds sit on a staggered start, one per lane. */
+    header { background: var(--deep); color: #fff; overflow: hidden; }
+    .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
+    .intro { padding: 56px 0; }
+    h1 { margin: 0 0 20px; font-size: clamp(42px, 5.4vw, 76px); line-height: .98; letter-spacing: -.03em; }
+    .lede { max-width: 46ch; margin: 0; font-size: 18px; color: var(--on-track); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+    .go {
+      padding: 13px 22px; border: 0; border-radius: 4px; cursor: pointer;
+      background: var(--sun); color: var(--ink); font-weight: 700; transition: background .15s ease;
     }
-    /* Skyline silhouette: plain white blocks with one red accent. */
-    header::after {
-      content: "";
-      position: absolute; inset: auto 0 0 0; height: 150px;
-      background:
-        linear-gradient(var(--red), var(--red)) 71% 38% / 3.5% 62% no-repeat,
-        linear-gradient(#fff, #fff) 4% 100% / 9% 55% no-repeat,
-        linear-gradient(#fff, #fff) 15% 100% / 6% 80% no-repeat,
-        linear-gradient(#fff, #fff) 23% 100% / 11% 42% no-repeat,
-        linear-gradient(#fff, #fff) 58% 100% / 8% 70% no-repeat,
-        linear-gradient(#fff, #fff) 68% 100% / 10% 50% no-repeat,
-        linear-gradient(#fff, #fff) 80% 100% / 7% 90% no-repeat,
-        linear-gradient(#fff, #fff) 90% 100% / 12% 60% no-repeat;
-      opacity: .85;
-      pointer-events: none;
+    .go:hover { background: #ffcb57; }
+    .actions a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--sun); }
+    .needs { margin: 22px 0 0; font-size: 14px; color: var(--on-track); }
+    .latest { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+    .latest h2 { margin: 0; padding: 20px 0 12px; font-size: 17px; font-weight: 700; }
+    .latest ol { list-style: none; margin: 0; padding: 0 0 28px; }
+    .latest li { --step: 44px; position: relative; padding-left: calc(var(--i) * var(--step) + 6px); }
+    .latest li::before {
+      content: ""; position: absolute; z-index: 0; top: 0; bottom: -2px; left: 0; width: 100vw;
+      border: solid var(--lane); border-width: 2px 0; background: var(--track);
     }
-    .hero {
-      position: relative; z-index: 1;
-      max-width: 1180px; margin: 0 auto;
-      padding: 72px 24px 190px;
+    .latest a { position: relative; display: flex; align-items: center; gap: 18px; padding: 10px 0 8px; }
+    .lane-shot {
+      flex: none; width: 152px; aspect-ratio: 16 / 9; overflow: hidden; background: var(--deep);
+      box-shadow: -6px 0 0 #fff; transition: transform .35s cubic-bezier(.16, 1, .3, 1);
     }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 13px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
-      color: var(--red);
-    }
-    .eyebrow::before { content: ""; width: 28px; height: 3px; background: var(--red); }
-    h1 {
-      margin: 16px 0 14px;
-      font-family: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
-      font-weight: 800; font-style: italic; text-transform: uppercase;
-      font-size: clamp(44px, 8vw, 96px); line-height: .9; letter-spacing: -.01em;
-    }
-    h1 em { font-style: italic; color: var(--red); }
-    .lede { max-width: 560px; margin: 0; font-size: 18px; line-height: 1.5; color: var(--muted); }
+    .lane-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .lane-text { transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+    .lane-text strong { display: block; font-stretch: 112%; font-size: 19px; line-height: 1.25; }
+    .lane-text > span { font-size: 14px; color: var(--on-track); }
+    .latest a:hover .lane-shot, .latest a:hover .lane-text { transform: translateX(14px); }
+    .latest a:hover strong { color: var(--sun); }
 
-    main { max-width: 1180px; margin: -64px auto 0; padding: 0 24px 64px; position: relative; z-index: 2; }
+    /* Finder: search, effort filter and the company jump links, always in reach. */
+    .finder { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--line); }
+    .filters { display: flex; align-items: center; gap: 12px 20px; padding-top: 12px; }
+    .filters input[type="search"], .filters select {
+      height: 44px; border: 1px solid #7d9391; border-radius: 4px; background: #fff; padding: 0 12px;
+    }
+    .filters input[type="search"] { flex: 0 1 380px; min-width: 0; }
+    .filters input::placeholder { color: var(--muted); opacity: 1; }
+    .effort-filter { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+    .uc-filter { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; font-size: 15px; cursor: pointer; }
+    .uc-filter input { width: 18px; height: 18px; margin: 0; accent-color: var(--track); }
+    .count { margin-left: auto; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .link-button { padding: 10px 0; border: 0; background: none; font-weight: 600; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+    .companies { display: flex; gap: 4px 22px; overflow-x: auto; scrollbar-width: none; margin: 0 -4px; }
+    .companies::-webkit-scrollbar { display: none; }
+    .companies a { flex: none; padding: 12px 4px; font-size: 15px; font-weight: 600; color: var(--muted); box-shadow: inset 0 0 0 var(--sun); transition: color .15s ease, box-shadow .15s ease; }
+    .companies a:hover { color: var(--ink); box-shadow: inset 0 -4px 0 var(--sun); }
+    .companies a:focus-visible { outline-offset: -4px; }
+    .companies .to-timeline { margin-left: auto; }
 
-    /* Jump links to each company section, sitting on the hero's bottom edge. */
-    .companies {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      padding: 14px 18px; margin-bottom: 8px;
-      background: var(--card); border: 1px solid var(--line); border-radius: 4px;
-      box-shadow: 0 10px 28px rgba(17, 18, 20, .06);
-    }
-    .companies::before {
-      content: "Jump to"; margin-right: 6px;
-      font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
-    }
-    .companies a {
-      padding: 6px 12px; border: 1px solid var(--line); border-radius: 2px;
-      font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-      transition: border-color .15s ease, color .15s ease;
-    }
-    .companies a:hover, .companies a:focus-visible { border-color: var(--red); color: var(--red); outline: none; }
-
-    /* Release timeline: a row per company, model markers placed by release date. The track
-       keeps a minimum width so labels stay legible; narrow screens scroll it sideways. */
-    .timeline {
-      margin-top: 8px; padding: 18px 18px 14px;
-      background: var(--card); border: 1px solid var(--line); border-radius: 4px;
-    }
-    .timeline-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
-    .timeline-head h2 {
-      margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
-    }
-    .timeline-head span { font-size: 13px; color: var(--muted); }
-    .timeline-scroll { overflow-x: auto; padding-bottom: 4px; }
-    .timeline-track { position: relative; min-width: calc(940px + 112px); }
-    .tl-years { position: absolute; inset: 0 0 0 112px; pointer-events: none; }
-    .tl-years span { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
-    .tl-row > * { position: relative; }
-    .tl-row { display: grid; grid-template-columns: 112px 1fr; align-items: start; border-top: 1px solid var(--line); }
-    .tl-row:first-child { border-top: 0; }
-    .tl-company {
-      padding: 7px 10px 7px 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-    }
-    .tl-marks { position: relative; height: calc(var(--lines) * 24px + 8px); }
-    .mark {
-      position: absolute; top: calc(var(--line) * 24px + 5px);
-      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
-      margin-left: -4px; padding: 1px 6px 1px 0; border-radius: 2px;
-      font-size: 13px; font-weight: 500; line-height: 20px; color: var(--ink);
-    }
-    .mark.flip { flex-direction: row-reverse; margin-left: 0; padding: 1px 0 1px 6px; transform: translateX(calc(-100% + 4px)); }
-    .mark .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); flex: none; }
-    .mark:hover, .mark:focus-visible { color: var(--red); outline: none; }
-    .mark:hover .dot, .mark:focus-visible .dot { background: var(--red); }
-    .mark:focus-visible { box-shadow: 0 0 0 2px var(--red); }
-    .tl-axis { border-top: 1px solid var(--ink); }
-    .tl-ticks { position: relative; height: 22px; }
-    .tick { position: absolute; top: 0; padding-top: 6px; font-size: 11px; color: var(--muted); transform: translateX(-50%); }
-    .tick::before { content: ""; position: absolute; top: 0; left: 50%; width: 1px; height: 4px; background: var(--ink); }
-    .tick.year { font-weight: 700; color: var(--ink); }
-    /* The card a timeline marker jumps to gets a red outline. */
-    .card:target { outline: 3px solid var(--red); outline-offset: 3px; }
-    .card { scroll-margin-top: 24px; }
+    main.wrap { padding-bottom: 72px; }
+    .none { padding: 72px 0 40px; }
+    .none h2 { margin: 0 0 8px; font-size: 28px; }
+    .none p { margin: 0 0 12px; color: var(--muted); }
 
     /* Company sections share the card grid's columns: each spans as many columns as it has
        cards (up to 3), so one-model companies sit side by side instead of a row each. */
-    .sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
-    .company { grid-column: span 1; min-width: 0; padding-top: 40px; scroll-margin-top: 16px; }
+    .sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
+    .company { grid-column: span 1; min-width: 0; padding-top: 56px; }
     .company[data-span="2"] { grid-column: span 2; }
     .company[data-span="3"] { grid-column: 1 / -1; }
-    .company[data-span="1"] .grid { grid-template-columns: 1fr; }
+    .grid { display: grid; gap: 24px; grid-template-columns: 1fr; }
     .company[data-span="2"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .company[data-span="3"] .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    @media (max-width: 1080px) {
-      .sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .company[data-span="2"], .company[data-span="3"] { grid-column: 1 / -1; }
-      .company[data-span="3"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 720px) {
-      .sections { grid-template-columns: 1fr; }
-      .company { grid-column: 1 / -1; }
-      .company .grid { grid-template-columns: 1fr; }
-    }
-    .company-head {
-      display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
-      margin-bottom: 18px; padding-bottom: 10px; border-bottom: 3px solid var(--ink);
-    }
-    .company-head h2 {
-      margin: 0;
-      font-family: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
-      font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 40px; line-height: 1;
-    }
-    .company-head h2::after { content: "."; color: var(--red); }
-    .company-head span { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .grid {
-      display: grid; gap: 20px;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    }
+    .company-head { display: flex; align-items: baseline; gap: 4px 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .company-head h2 { margin: 0; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
+    .company-head span { font-size: 15px; color: var(--muted); }
+
     .card {
-      display: flex; flex-direction: column;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      overflow: hidden;
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+      background: var(--card); border-radius: 6px;
+      box-shadow: 0 1px 2px rgba(7, 56, 60, .16); transition: box-shadow .2s ease;
     }
-    .card:hover, .card:focus-visible {
-      transform: translateY(-4px);
-      box-shadow: 0 14px 34px rgba(17, 18, 20, .12);
-      border-color: var(--red);
-      outline: none;
-    }
-    .shot {
-      position: relative; aspect-ratio: 16 / 9;
-      background:
-        linear-gradient(var(--red), var(--red)) 62% 100% / 7% 58% no-repeat,
-        linear-gradient(#fff, #fff) 12% 100% / 18% 40% no-repeat,
-        linear-gradient(#fff, #fff) 36% 100% / 14% 66% no-repeat,
-        linear-gradient(#fff, #fff) 80% 100% / 20% 46% no-repeat,
-        linear-gradient(170deg, #cfdeea, #eef3f7);
-    }
-    .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-    .num {
-      position: absolute; left: 14px; top: 10px;
-      font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-      font-weight: 800; font-style: italic; font-size: 34px; color: #fff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, .35);
-    }
-    .body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
-    .model {
-      font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
-    }
-    .model span {
-      margin-left: 6px; padding: 2px 6px; border-radius: 2px;
-      background: var(--ink); color: #fff; letter-spacing: .1em;
-    }
-    .card h3 {
-      margin: 0;
-      font-family: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
-      font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 30px; line-height: 1;
-    }
-    .card p { margin: 0; color: var(--muted); line-height: 1.45; flex: 1; }
+    .card:hover { box-shadow: 0 12px 28px rgba(7, 56, 60, .18); }
+    .card:target { outline: 4px solid var(--sun); outline-offset: 4px; }
+    .shot { position: relative; aspect-ratio: 16 / 9; background: var(--track); overflow: hidden; }
+    .v-shot { position: absolute; inset: 0; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+    .card:hover .shot img { transform: scale(1.03); }
+    .body { position: relative; display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+    .model { margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -.015em; }
+    .released { font-size: 14px; color: var(--muted); }
+    .only-effort { margin: 14px 0; font-size: 14px; line-height: 34px; font-weight: 600; color: var(--muted); }
+    .only-effort::first-letter { text-transform: uppercase; }
+    .v-info { display: flex; flex-direction: column; flex: 1; border-radius: 2px; }
+    .title { font-size: 16px; font-weight: 700; }
+    .card p { flex-grow: 1; margin: 2px 0 12px; color: var(--muted); font-size: 15px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .facts .partial { padding: 0 6px; border-radius: 2px; background: var(--sun); color: var(--ink); font-weight: 700; }
     .play {
-      align-self: flex-start; margin-top: 8px;
-      font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 14px;
-      color: #fff; background: var(--red); padding: 10px 16px; border-radius: 2px;
+      align-self: flex-start; margin-top: 14px; padding: 10px 24px; border-radius: 4px; line-height: 24px;
+      background: var(--track); color: #fff; font-weight: 700; transition: background .15s ease, color .15s ease;
     }
-    .play span { display: inline-block; transition: transform .18s ease; }
-    .card:hover .play span { transform: translateX(4px); }
+    .v-info:hover .play { background: var(--sun); color: var(--ink); }
+    .compare-add {
+      position: absolute; right: 20px; bottom: 20px; height: 44px; padding: 0 14px;
+      border: 1px solid #7d9391; border-radius: 4px; background: #fff; font-weight: 600; font-size: 15px; cursor: pointer;
+    }
+    .compare-add:hover { border-color: var(--track); background: var(--paper); }
+    .compare-add[aria-pressed="true"] { background: var(--sun); border-color: var(--sun); }
+    html:not(.js) .compare-add { display: none; }
 
     /* Model families: one card, with a segmented picker choosing which build it shows. */
-    .family:focus-within { border-color: var(--red); }
-    .v-shot { position: absolute; inset: 0; }
-    .v-info { display: flex; flex-direction: column; gap: 8px; flex: 1; border-radius: 2px; }
-    .v-info:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
-    .efforts { position: relative; display: flex; min-width: 0; margin: 2px 0 6px; padding: 0; border: 0; }
+    .efforts { position: relative; display: flex; min-width: 0; margin: 14px 0 0; padding: 0; border: 0; }
     .efforts legend, .efforts input {
       position: absolute; width: 1px; height: 1px; margin: 0; padding: 0;
       overflow: hidden; clip-path: inset(50%); white-space: nowrap; opacity: 0;
     }
     .efforts label {
-      flex: 1; margin-left: -1px; padding: 7px 4px;
-      border: 1px solid var(--line);
-      font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-align: center;
-      color: var(--muted); cursor: pointer;
-      transition: background .15s ease, color .15s ease, border-color .15s ease;
+      flex: 1 1 auto; margin-left: -1px; padding: 7px 4px; border: 1px solid #a9bcb9;
+      font-size: 13px; font-weight: 600; line-height: 18px; text-align: center; color: var(--muted); cursor: pointer;
+      transition: background .15s ease, color .15s ease;
     }
-    .efforts label:first-of-type { margin-left: 0; border-radius: 2px 0 0 2px; }
-    .efforts label:last-of-type { border-radius: 0 2px 2px 0; }
-    .efforts label:hover { color: var(--ink); }
-    .efforts input:checked + label { position: relative; z-index: 1; background: var(--ink); border-color: var(--ink); color: #fff; }
-    .efforts input:focus-visible + label { position: relative; z-index: 2; outline: 2px solid var(--red); outline-offset: 2px; }
+    .efforts label:first-of-type, .efforts label.seg-first { margin-left: 0; border-radius: 4px 0 0 4px; }
+    .efforts label:last-of-type, .efforts label.seg-last { border-radius: 0 4px 4px 0; }
+    .efforts label:hover { color: var(--ink); background: var(--paper); }
+    .efforts input:checked + label { position: relative; z-index: 1; background: var(--deep); border-color: var(--deep); color: #fff; }
+    .efforts input:focus-visible + label { position: relative; z-index: 2; outline: 3px solid var(--track); outline-offset: 2px; }
     /* Ultracode switch: swaps an effort for its ultracode build, and stays on while moving between efforts
        that have one. Each segment has a plain label and an ultracode label; one shows at a time. */
-    .efforts label.seg-first { margin-left: 0; border-radius: 2px 0 0 2px; }
-    .efforts label.seg-last { border-radius: 0 2px 2px 0; }
     .efforts .seg-uc { display: none; }
     .family:has(.uc:checked) .efforts .seg.has-uc { display: none; }
     .family:has(.uc:checked) .efforts .seg-uc { display: block; }
-    .uc-switch { margin: -2px 0 6px; }
+    .uc-switch { margin-top: 6px; }
     .uc-switch label, .uc-switch .uc-na {
-      display: none; align-items: center; gap: 8px; cursor: pointer;
-      font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+      display: none; align-items: center; gap: 8px; min-height: 28px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--muted);
     }
     .uc-switch label:hover { color: var(--ink); }
-    .uc-switch .uc-na { display: inline-flex; cursor: default; opacity: .5; }
-    .uc-switch small { font-weight: 400; letter-spacing: .05em; text-transform: none; }
-    .uc-switch .track {
-      position: relative; width: 28px; height: 16px; border-radius: 8px; background: var(--line);
-      transition: background .15s ease;
-    }
+    .uc-switch .uc-na { display: inline-flex; cursor: default; }
+    .uc-switch .uc-na .track { opacity: .45; }
+    .uc-switch small { font-size: 13px; font-weight: 400; }
+    .uc-switch .track { position: relative; width: 32px; height: 18px; border-radius: 9px; background: #7d9391; transition: background .15s ease; }
     .uc-switch .track::after {
-      content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
+      content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
       background: #fff; transition: transform .15s ease;
     }
     .uc-switch .uc-on { color: var(--ink); }
-    .uc-switch .uc-on .track { background: var(--red); }
-    .uc-switch .uc-on .track::after { transform: translateX(12px); }
+    .uc-switch .uc-on .track { background: var(--track); }
+    .uc-switch .uc-on .track::after { transform: translateX(14px); }
+    .family .v-info { margin-top: 14px; }
     /* Without :has() every build in a family stays visible, stacked, rather than none. */
     @supports selector(:has(*)) {
       .family .v-shot, .family .v-info { display: none; }
         /* VARIANTS */
     }
 
-    footer {
-      max-width: 1180px; margin: 0 auto; padding: 0 24px 48px;
-      color: var(--muted); font-size: 14px; line-height: 1.6;
+    /* Release timeline: a lane per company, model markers placed by release date. The track
+       keeps a minimum width so labels stay legible; narrow screens scroll it sideways. */
+    .timeline { margin-top: 72px; padding: 32px 32px 20px; background: var(--deep); color: #fff; border-radius: 6px; }
+    .timeline h2 { margin: 0; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; }
+    .timeline-head p { margin: 6px 0 20px; color: var(--on-track); }
+    .timeline-scroll { overflow-x: auto; padding-bottom: 6px; scrollbar-color: var(--on-track) transparent; }
+    .timeline-track { position: relative; min-width: calc(940px + 112px); }
+    .tl-years { position: absolute; z-index: 1; inset: 0 0 0 112px; pointer-events: none; }
+    .tl-years span { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--lane); }
+    .tl-row { display: grid; grid-template-columns: 112px 1fr; align-items: stretch; border-top: 2px solid var(--lane); background: var(--track); }
+    .tl-company { position: sticky; left: 0; z-index: 3; padding: 7px 8px 7px 12px; font-size: 14px; font-weight: 700; line-height: 20px; background: var(--track); }
+    .tl-marks { position: relative; height: calc(var(--lines) * 26px + 8px); }
+    .mark {
+      position: absolute; z-index: 2; top: calc(var(--line) * 26px + 5px);
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      margin-left: -5px; padding: 2px 6px 2px 0; border-radius: 2px; font-size: 13px; font-weight: 500; line-height: 20px;
     }
-    footer strong { color: var(--ink); }
+    .mark.flip { flex-direction: row-reverse; margin-left: 0; padding: 2px 0 2px 6px; transform: translateX(calc(-100% + 5px)); }
+    .mark .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sun); flex: none; }
+    .mark:hover { color: var(--sun); }
+    .mark:focus-visible { outline-offset: 0; }
+    .tl-axis, .tl-axis .tl-company { background: var(--deep); }
+    .tl-ticks { position: relative; height: 26px; }
+    .tick { position: absolute; top: 0; padding-top: 6px; font-size: 13px; color: var(--on-track); transform: translateX(-50%); }
+    .tick.start { transform: none; }
+    .tick.year { font-weight: 700; color: #fff; }
 
-    @media (max-width: 520px) {
-      .hero { padding: 48px 16px 170px; }
-      main { padding: 0 16px 48px; }
-      footer { padding: 0 16px 40px; }
-      .grid { grid-template-columns: 1fr; }
+    footer { background: var(--card); border-top: 1px solid var(--line); }
+    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; padding-top: 48px; padding-bottom: 96px; }
+    .notes h2 { margin: 0 0 16px; font-size: 22px; letter-spacing: -.015em; }
+    .notes dl { display: grid; grid-template-columns: max-content 1fr; gap: 10px 20px; margin: 0; }
+    .notes dt { font-weight: 700; }
+    .notes dd { margin: 0; color: var(--muted); max-width: 60ch; }
+    .notes p { margin: 16px 0 0; color: var(--muted); max-width: 60ch; }
+
+    /* Comparison: a tray while picking, then a dialog with the builds side by side. */
+    .tray {
+      position: fixed; z-index: 20; left: 50%; bottom: 20px; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 8px 20px; width: max-content; max-width: calc(100vw - 32px);
+      padding: 10px 12px 10px 20px; border-radius: 6px; background: var(--deep); color: #fff; box-shadow: 0 14px 36px rgba(7, 56, 60, .38);
+    }
+    .tray p { margin: 0; font-size: 15px; }
+    .tray .go { padding: 10px 18px; flex: none; }
+    .tray .link-button { flex: none; }
+    dialog { width: min(1240px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 6px; color: var(--ink); background: var(--card); box-shadow: 0 30px 80px rgba(7, 56, 60, .5); }
+    dialog::backdrop { background: rgba(4, 28, 30, .72); }
+    .cmp-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
+    .cmp-head h2 { margin: 0; font-size: 22px; }
+    .cmp-cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; padding: 24px; }
+    .cmp-cols > div { display: flex; flex-direction: column; min-width: 0; }
+    .cmp-cols select { width: 100%; height: 44px; margin-bottom: 12px; padding: 0 8px; border: 1px solid #7d9391; border-radius: 4px; background: #fff; font-weight: 600; }
+    .cmp-shot { aspect-ratio: 16 / 9; background: var(--track); border-radius: 4px; overflow: hidden; }
+    .cmp-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cmp-cols h3 { margin: 16px 0 0; font-size: 22px; line-height: 1.2; }
+    .cmp-cols dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 14px 0 20px; font-size: 15px; font-variant-numeric: tabular-nums; }
+    .cmp-cols dt { color: var(--muted); }
+    .cmp-cols dd { margin: 0; font-weight: 600; }
+    .cmp-cols .about { font-weight: 400; }
+    .cmp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: auto; }
+    .cmp-actions .play { margin: 0; align-self: auto; }
+    .cmp-actions .play:hover { background: var(--sun); color: var(--ink); }
+
+    @media (max-width: 1080px) {
+      .hero { gap: 40px; }
+      .latest li { --step: 24px; }
+      .sections { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .company[data-span="2"], .company[data-span="3"] { grid-column: 1 / -1; }
+      .company[data-span="3"] .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .wrap { padding: 0 16px; }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .intro { padding: 36px 0 20px; }
+      .lede { font-size: 17px; }
+      .latest li { --step: 12px; }
+      .lane-shot { width: 120px; }
+      .lane-text strong { font-size: 17px; }
+      .sections { grid-template-columns: minmax(0, 1fr); }
+      .company, .company[data-span] { grid-column: 1 / -1; padding-top: 44px; }
+      .company[data-span] .grid { grid-template-columns: minmax(0, 1fr); }
+      .filters { flex-wrap: wrap; gap: 0 12px; }
+      .filters input[type="search"] { flex: 1 1 calc(100% - 160px); font-size: 16px; }
+      .effort-filter span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .filters select { width: 136px; font-size: 16px; }
+      .filters .count { flex: 1; margin: 0; text-align: right; font-size: 14px; white-space: nowrap; }
+      #reset span { display: none; }
+      :root { --bar: 150px; }
+      .timeline { margin: 56px -16px 0; padding: 28px 16px 16px; border-radius: 0; }
+      .notes { grid-template-columns: minmax(0, 1fr); }
+      .tray { width: calc(100vw - 32px); flex-wrap: wrap; justify-content: space-between; padding: 12px 16px; }
+      .tray p { flex: 1 1 100%; }
+      .cmp-head { padding: 10px 16px; }
+      .cmp-cols { grid-auto-flow: row; padding: 16px; gap: 36px; }
+    }
+    @media (max-width: 360px) {
+      .efforts label { padding: 7px 1px; font-size: 12px; letter-spacing: -.02em; }
+    }
+    /* On a phone held sideways the finder would cover too much of the page to stay put. */
+    @media (max-height: 480px) {
+      :root { --bar: 0px; }
+      .finder { position: static; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .card, .play span, .efforts label, .companies a, .uc-switch .track, .uc-switch .track::after { transition: none; }
+      *, *::before, *::after { transition: none !important; }
       html { scroll-behavior: auto; }
+      .card:hover .shot img, .latest a:hover .lane-shot, .latest a:hover .lane-text { transform: none; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="hero">
-      <div class="eyebrow">One brief, <!-- models --> runners</div>
-      <h1>Pick your<br><em>runner.</em></h1>
-      <p class="lede"><!-- Count --> first-person rooftop parkour games from <!-- models --> AI models by <!-- companies --> companies, all built from the same Mirror's Edge-inspired brief. Where a model ran at several effort levels, pick one on its card.</p>
+    <div class="wrap hero">
+      <div class="intro">
+        <h1>Pick your runner.</h1>
+        <p class="lede"><!-- count --> first-person rooftop parkour games. <!-- models --> AI models from <!-- companies --> companies were each given the same brief, and these are the games they built.</p>
+        <div class="actions">
+          <button class="go needs-js" id="random" type="button">Play a random build</button>
+          <a href="#builds">Browse all <!-- models --> models</a>
+        </div>
+        <p class="needs">Plays in a desktop browser with a keyboard and mouse.</p>
+      </div>
+      <section class="latest" aria-labelledby="latest-h">
+        <h2 id="latest-h">Latest builds</h2>
+        <ol><!-- LATEST -->
+        </ol>
+      </section>
     </div>
   </header>
-  <main>
-    <nav class="companies" aria-label="Companies"><!-- COMPANY-NAV --></nav><!-- TIMELINE -->
-    <div class="sections"><!-- GAMES --></div>
+  <div class="finder" id="builds">
+    <div class="wrap">
+      <form class="filters needs-js" role="search">
+        <label class="sr" for="q">Search builds</label>
+        <input id="q" type="search" placeholder="Search models, titles, features" autocomplete="off" spellcheck="false">
+        <label class="effort-filter"><span>Effort</span>
+          <select id="effort"><option value="">Any effort</option><!-- EFFORT-OPTIONS --></select>
+        </label>
+        <label class="uc-filter"><input id="ultracode" type="checkbox"> Ultracode</label>
+        <output class="count" id="count" for="q effort ultracode"><!-- models --> models, <!-- count --> builds</output>
+        <button class="link-button" id="reset" type="button" hidden>Clear<span> filters</span></button>
+      </form>
+      <nav class="companies" aria-label="Jump to a company"><!-- COMPANY-NAV --></nav>
+    </div>
+  </div>
+  <main class="wrap">
+    <div class="none" id="none" hidden>
+      <h2>No builds match</h2>
+      <p>Try a shorter search or a different effort level.</p>
+    </div>
+    <div class="sections"><!-- GAMES --></div><!-- TIMELINE -->
   </main>
   <footer>
-    <p><strong>Controls (all versions):</strong> WASD to move, mouse to look, Space to jump, Shift to sprint, Ctrl or C to slide. Click into a game to capture the mouse; Esc pauses. Desktop browser with WebGL, keyboard and mouse needed.</p>
+    <div class="wrap notes">
+      <section>
+        <h2>Controls</h2>
+        <dl>
+          <dt>WASD</dt><dd>Move</dd>
+          <dt>Mouse</dt><dd>Look</dd>
+          <dt>Space</dt><dd>Jump</dd>
+          <dt>Shift</dt><dd>Sprint</dd>
+          <dt>Ctrl or C</dt><dd>Slide</dd>
+          <dt>Esc</dt><dd>Pause</dd>
+        </dl>
+        <p>These work in every version. Click into a game to capture the mouse. You need a desktop browser with WebGL.</p>
+      </section>
+      <section>
+        <h2>Reading the cards</h2>
+        <dl>
+          <dt>Effort</dt><dd>The reasoning effort the model was set to. Each level is a separate build.</dd>
+          <dt>Ultracode</dt><dd>A separate build at the same effort, made with Ultracode on.</dd>
+          <dt>Fix rounds</dt><dd>How many times a bug report was sent back to the model before its build was published.</dd>
+          <dt>Unfinished</dt><dd>The build is incomplete or has a known fault.</dd>
+        </dl>
+        <p>Some early builds have no recorded date or fix rounds, so their cards leave them out.</p>
+      </section>
+    </div>
   </footer>
+  <div class="tray" id="tray" role="region" aria-label="Comparison" hidden>
+    <p id="tray-text" aria-live="polite"></p>
+    <button class="link-button" id="tray-clear" type="button">Clear</button>
+    <button class="go" id="tray-open" type="button">Compare</button>
+  </div>
+  <dialog id="compare" aria-labelledby="compare-h">
+    <div class="cmp-head"><h2 id="compare-h">Compare builds</h2><button class="link-button" id="compare-close" type="button">Close</button></div>
+    <div class="cmp-cols" id="compare-cols"></div>
+  </dialog>
+  <script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    // Everything is read from the cards, so new builds need nothing here.
+    const cards = [...document.querySelectorAll('.card')].map((el) => ({
+      el,
+      model: el.dataset.model,
+      company: el.dataset.company,
+      add: el.querySelector('.compare-add'),
+      picked: null,
+      builds: [...el.querySelectorAll('.v-info')].map((a) => {
+        const effort = a.dataset.effort;
+        return {
+          a, slug: a.dataset.v, label: a.dataset.label, partial: 'partial' in a.dataset,
+          base: effort.replace(/-ultracode$/, ''), uc: effort.endsWith('-ultracode'),
+          radio: $('pick-' + a.dataset.v),
+          text: [el.dataset.model, el.dataset.company, effort, a.querySelector('.title').textContent, a.querySelector('p').textContent].join(' ').toLowerCase(),
+        };
+      }),
+    }));
+    const bySlug = new Map();
+    for (const c of cards) for (const b of c.builds) { b.card = c; bySlug.set(b.slug, b); }
+    const total = bySlug.size;
+    const sections = [...document.querySelectorAll('.company')];
+    const shown = (c) => c.builds.find((b) => b.radio?.checked) ?? c.builds[0];
+    const nameOf = (b) => [b.card.model, b.label].filter(Boolean).join(' ');
+    const plural = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
+
+    // ---- Filters. A card shows a matching build: the visitor's own pick, else the usual default,
+    // else the highest matching effort. Words match from their start, so "low" doesn't find "Flow".
+    const q = $('q'), effort = $('effort'), ultracode = $('ultracode');
+    const filtering = () => Boolean(q.value.trim() || effort.value || ultracode.checked);
+    function apply() {
+      const words = q.value.toLowerCase().split(/\s+/).filter(Boolean)
+        .map((w) => new RegExp('(?:^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      let models = 0, builds = 0;
+      for (const c of cards) {
+        const hits = c.builds.filter((b) => (!effort.value || b.base === effort.value)
+          && (!ultracode.checked || b.uc) && words.every((w) => w.test(b.text)));
+        c.el.hidden = !hits.length;
+        if (!hits.length) continue;
+        models++; builds += hits.length;
+        const plain = hits.filter((b) => !b.uc);
+        const show = hits.find((b) => b.slug === c.picked) ?? hits.find((b) => b.radio?.defaultChecked) ?? plain.at(-1) ?? hits.at(-1);
+        if (show.radio) show.radio.checked = true;
+      }
+      for (const s of sections) s.hidden = !s.querySelector('.card:not([hidden])');
+      $('none').hidden = models > 0;
+      $('reset').hidden = !filtering();
+      $('count').textContent = `${plural(models, 'model')}, ${builds === total ? plural(builds, 'build') : `${builds} of ${total} builds`}`;
+      markAdded();
+      saveUrl();
+    }
+    function reset() { q.value = ''; effort.value = ''; ultracode.checked = false; apply(); }
+    // Filters and the comparison live in the query string, so a view can be shared.
+    function saveUrl() {
+      const p = new URLSearchParams();
+      if (q.value.trim()) p.set('q', q.value.trim());
+      if (effort.value) p.set('effort', effort.value);
+      if (ultracode.checked) p.set('ultracode', '1');
+      if (compare.length) p.set('compare', compare.join(','));
+      const query = p.toString().replaceAll('%2C', ',');
+      const next = location.pathname + (query ? '?' + query : '') + location.hash;
+      if (next !== location.pathname + location.search + location.hash) history.replaceState(history.state, '', next);
+    }
+    let typing;
+    q.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(apply, 120); });
+    effort.addEventListener('change', apply);
+    ultracode.addEventListener('change', apply);
+    q.form.addEventListener('submit', (e) => { e.preventDefault(); apply(); });
+    $('reset').addEventListener('click', () => { reset(); q.focus(); });
+    // A jump link to something the filters hid clears them first.
+    document.addEventListener('click', (e) => {
+      const id = e.target.closest('a[href^="#"]')?.getAttribute('href').slice(1);
+      if (id && $(id)?.closest('[hidden]')) reset();
+    });
+
+    // ---- Random build, from everything that isn't marked unfinished.
+    $('random').addEventListener('click', () => {
+      const pool = [...bySlug.values()].filter((b) => !b.partial);
+      location.href = pool[Math.floor(Math.random() * pool.length)].a.href;
+    });
+
+    // ---- Comparison
+    const MAX = 3;
+    let compare = [];
+    const dialog = $('compare');
+    function markAdded() {
+      for (const c of cards) {
+        const b = shown(c), on = compare.includes(b.slug);
+        c.add.setAttribute('aria-pressed', on);
+        c.add.textContent = on ? 'Added' : 'Compare';
+        c.add.setAttribute('aria-label', `${on ? 'Added' : 'Compare'}: ${nameOf(b)}`);
+      }
+    }
+    function setCompare(slugs) {
+      compare = [...new Set(slugs)].filter((s) => bySlug.has(s)).slice(0, MAX);
+      $('tray').hidden = !compare.length;
+      $('tray-open').hidden = compare.length < 2;
+      const names = compare.map((s) => nameOf(bySlug.get(s))).join(', ');
+      $('tray-text').textContent = compare.length === 1 ? `${names}. Add another build to compare.` : names;
+      markAdded();
+      saveUrl();
+    }
+    const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+    function renderCompare() {
+      $('compare-cols').replaceChildren(...compare.map((slug, i) => {
+        const b = bySlug.get(slug);
+        const select = el('select', { ariaLabel: `Build ${i + 1}` }, ...cards.map((c) => el('optgroup', { label: c.model },
+          ...c.builds.map((o) => el('option', { value: o.slug, textContent: nameOf(o), selected: o === b, disabled: o !== b && compare.includes(o.slug) })))));
+        select.addEventListener('change', () => {
+          setCompare(compare.map((s, n) => (n === i ? select.value : s)));
+          renderCompare();
+          $('compare-cols').children[i].querySelector('select').focus();
+        });
+        const shot = b.card.el.querySelector(`.v-shot[data-v="${slug}"] img`);
+        const facts = [...b.a.querySelectorAll('.facts li')].map((li) => li.textContent);
+        const fact = (re) => facts.find((f) => re.test(f));
+        const rows = [
+          ['Company', b.card.company],
+          ['Effort', b.label || 'No setting'],
+          ['Model released', b.card.el.querySelector('.released')?.textContent.replace('Released ', '') ?? 'Not recorded'],
+          ['Game built', fact(/^Built/)?.replace('Built ', '') ?? 'Not recorded'],
+          ['Fix rounds', fact(/fix round/)?.replace(/ fix rounds?/, '').replace('No', 'None') ?? 'Not recorded'],
+          ...(b.partial ? [['Status', 'Unfinished']] : []),
+          ['Title', b.a.querySelector('.title').textContent],
+        ];
+        const about = b.a.querySelector('p').textContent;
+        const remove = el('button', { type: 'button', className: 'link-button', textContent: 'Remove', ariaLabel: `Remove ${nameOf(b)}` });
+        remove.addEventListener('click', () => {
+          setCompare(compare.filter((s) => s !== slug));
+          if (compare.length) { renderCompare(); $('compare-close').focus(); } else dialog.close();
+        });
+        return el('div', {}, select,
+          el('div', { className: 'cmp-shot' }, ...(shot ? [el('img', { src: shot.src, alt: `Title screen of the ${nameOf(b)} build` })] : [])),
+          el('h3', { textContent: nameOf(b) }),
+          el('dl', {}, ...rows.flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })]),
+            el('dt', { textContent: 'Course' }), el('dd', { className: 'about', textContent: about })),
+          el('div', { className: 'cmp-actions' }, el('a', { className: 'play', href: b.a.href, textContent: 'Play', ariaLabel: `Play ${nameOf(b)}` }), remove));
+      }));
+    }
+    function openCompare() { renderCompare(); dialog.showModal(); }
+    for (const c of cards) {
+      c.el.addEventListener('change', (e) => { if (e.target.type === 'radio') { c.picked = e.target.id.slice(5); markAdded(); } });
+      c.add.addEventListener('click', () => {
+        const { slug } = shown(c);
+        if (compare.includes(slug)) setCompare(compare.filter((s) => s !== slug));
+        else if (compare.length < MAX) setCompare([...compare, slug]);
+        else $('tray-text').textContent = `You can compare ${MAX} builds at a time. Remove one first.`;
+      });
+    }
+    $('tray-open').addEventListener('click', openCompare);
+    $('tray-clear').addEventListener('click', () => setCompare([]));
+    $('compare-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    // ---- Start from the URL, and show the newest end of the timeline when it has to scroll.
+    const p = new URLSearchParams(location.search);
+    q.value = p.get('q') ?? '';
+    effort.value = p.get('effort') ?? '';
+    if (effort.selectedIndex < 0) effort.value = '';
+    ultracode.checked = p.has('ultracode');
+    compare = (p.get('compare') ?? '').split(',');
+    setCompare(compare);
+    apply();
+    if (location.hash && $(location.hash.slice(1))?.closest('[hidden]')) reset();
+    if (compare.length > 1) openCompare();
+    const scroller = document.querySelector('.timeline-scroll');
+    if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+  })();
+  </script>
 </body>
 </html>
