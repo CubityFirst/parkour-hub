@@ -161,6 +161,7 @@ export const mechanics = {
   'opus56-high-ultracode': { slide: 'hold', lean: 'away', zipline: true },
   'sonnet56-high-ultracode': { slide: 'hold', lean: 'away', zipline: true },
   'sonnet56-xhigh-ultracode': { slide: 'hold', lean: 'into', zipline: true },
+  'sonnet56-max-ultracode': { slide: 'hold', lean: 'into', zipline: true },
   'opus56-xhigh-ultracode': { slide: 'hold', lean: 'away', zipline: true },
   'opus56-max-ultracode': { slide: 'hold', lean: 'away', zipline: true },
   'fable52-low': { slide: 'hold', lean: 'into', zipline: false },
