@@ -175,4 +175,5 @@ export const mechanics = {
   'fable52-xhigh-ultracode': { slide: 'hold', lean: 'into', zipline: false },
   'fable52-xhigh': { slide: 'hold', lean: 'away', zipline: false },
   'fable52-max': { slide: 'hold', lean: 'away', zipline: true },
+  'fable52-max-ultracode': { slide: 'hold', lean: 'into', zipline: false },
 };
