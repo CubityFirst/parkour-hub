@@ -452,9 +452,10 @@
           <dt>Effort</dt><dd>The reasoning effort the model was set to. Each level is a separate build.</dd>
           <dt>Ultracode</dt><dd>A separate build at the same effort, made with Ultracode on.</dd>
           <dt>Fix rounds</dt><dd>How many times a bug report was sent back to the model before its build was published.</dd>
+          <dt>Est. cost</dt><dd>What the tokens used to make the build would cost at public API prices in December 2026, in US dollars. It isn't what was actually paid.</dd>
           <dt>Unfinished</dt><dd>The build is incomplete or has a known fault.</dd>
         </dl>
-        <p>Some early builds have no recorded date or fix rounds, so their cards leave them out.</p>
+        <p>Some builds have no recorded date, fix rounds or cost, so their cards leave them out.</p>
       </section>
       <section>
         <h2>How each build plays</h2>
@@ -477,7 +478,7 @@
   <dialog id="compare" aria-labelledby="compare-h">
     <div class="cmp-head"><h2 id="compare-h">Compare builds</h2><button class="link-button" id="compare-close" type="button">Close</button></div>
     <div class="cmp-cols" id="compare-cols"></div>
-    <p class="cmp-note">Slide, wall lean and zipline come from reading each game's code, not from playing it.</p>
+    <p class="cmp-note">Slide, wall lean and zipline come from reading each game's code, not from playing it. Costs are estimates at public API prices.</p>
   </dialog>
   <script>
   (() => {
@@ -615,6 +616,7 @@
           ['Model released', b.card.el.querySelector('.released')?.textContent.replace('Released ', '') ?? 'Not recorded'],
           ['Game built', fact(/^Built/)?.replace('Built ', '') ?? 'Not recorded'],
           ['Fix rounds', fact(/fix round/)?.replace(/ fix rounds?/, '').replace('No', 'None') ?? 'Not recorded'],
+          ['Estimated cost', fact(/^Est\. cost/)?.replace('Est. cost ', '') ?? 'Not recorded'],
           ...(b.partial ? [['Status', 'Unfinished']] : []),
           ['Title', b.a.querySelector('.title').textContent],
           ...[...b.a.querySelectorAll('.moves div')].map((d) => [d.firstChild.textContent, d.lastChild.textContent, d.lastChild.className]),

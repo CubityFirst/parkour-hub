@@ -6,6 +6,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, write
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { companies, companyOf, lineOf, OTHER } from '../companies.mjs';
+import { costs } from '../costs.mjs';
 import { games as entries } from '../games.mjs';
 import { mechanics } from '../mechanics.mjs';
 import { releases } from '../releases.mjs';
@@ -128,12 +129,16 @@ const shotImg = (g, loading = 'lazy') =>
     : '';
 // "xhigh-ultracode" reads as "xhigh + Ultracode"; "default" means the model has no effort setting.
 const effortLabel = (e) => (!e || e === 'default' ? '' : e.replace(/-ultracode$/, ' + Ultracode'));
-// Facts come straight from the manifest. Games without one (dir and prebuilt entries) show none.
+// Estimated API cost from costs.mjs: cents below $10, whole dollars from there up.
+const fmtCost = (usd) => '$' + (usd < 10 ? usd.toFixed(2) : Math.round(usd).toLocaleString('en-US'));
+// Date and fix rounds come straight from the manifest, so games without one (dir and prebuilt
+// entries) don't show them.
 const facts = (g) => {
   const items = [
     g.status === 'partial' && '<li class="partial">Unfinished</li>',
     g.createdAt && `<li>Built <time datetime="${g.createdAt.slice(0, 10)}">${fmtDate(g.createdAt)}</time></li>`,
     g.fixRounds !== undefined && `<li>${g.fixRounds ? plural(g.fixRounds, 'fix round') : 'No fix rounds'}</li>`,
+    costs[g.slug] !== undefined && `<li>Est. cost ${fmtCost(costs[g.slug])}</li>`,
   ].filter(Boolean);
   return items.length ? `
           <ul class="facts">${items.join('')}</ul>` : '';
@@ -434,6 +439,11 @@ if (unchecked.length) {
   const all = Object.keys(plays).length;
   console.log(`\nNo mechanics data for ${plural(unchecked.length, 'build')} (add them to mechanics.mjs):\n  ${unchecked.map(([slug, missing]) => (missing.length === all ? slug : `${slug} (${missing.join(', ')})`)).join(', ')}`);
 }
+for (const slug of Object.keys(costs)) {
+  if (!games.some((g) => g.slug === slug)) console.warn(`warning: costs.mjs: no game called ${slug}`);
+}
+const uncosted = games.filter((g) => costs[g.slug] === undefined).map((g) => g.slug);
+if (uncosted.length) console.log(`\nNo estimated cost for ${plural(uncosted.length, 'build')} (costs.mjs):\n  ${uncosted.join(', ')}`);
 // /version.json says which build is live: the package version and the commit it was built from.
 const git = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' });
 writeFileSync(

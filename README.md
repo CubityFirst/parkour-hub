@@ -85,6 +85,8 @@ builds are kept in `../parkour-hub-archive/`. The original Opus source is still 
 - `mechanics.mjs` says how each build plays: slide type, wall-run lean and whether there is a zipline, read
   from each game's code. Cards, filters and the comparison use it. Anything missing shows as "Not checked",
   and the build lists the slugs that lack data.
+- `costs.mjs` holds each build's estimated cost in US dollars: its tokens at public API prices, not what was
+  paid. Cards and the comparison show it. A build with no entry shows no cost, and the build lists it.
 - Search, the filters and the comparison are a small inline script in `site/index.html` that
   reads the cards themselves. Their state is in the query string (`?q=`, `?effort=`, `?ultracode=1`,
   `?slide=`, `?lean=`, `?zipline=true|false`, `?compare=<slug>,<slug>`), so a view can be
@@ -141,6 +143,7 @@ thumbnail, then rebuild. The landing page's counts, newest models and filters fo
 
 **Either way,** add the game's slide type, wall lean and zipline to `mechanics.mjs`, keyed by slug (the
 values are explained at the top of that file). The build lists any slug without them.
+Add its estimated cost to `costs.mjs` too, if the run's token use is known.
 
 Games with the same `model` share one landing-page card, with an effort picker
 (low, medium, high, xhigh, max) that switches its screenshot, text and Play link.
