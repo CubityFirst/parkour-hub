@@ -167,4 +167,8 @@ export const costs = {
   'fable52-max': 88.46,
   'sonnet56-max-ultracode': 123.81,
   'fable52-max-ultracode': 1413.95,
+  'neon2-low': 1.03,
+  'neon2-medium': 1.65,
+  'neon2-high': 2.61,
+  'neon2-xhigh-r2': 3.82,
 };

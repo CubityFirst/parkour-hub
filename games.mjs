@@ -715,4 +715,20 @@ export const games = [
     slug: 'fable52-max-ultracode',
     pkg: '../parkour-bench/packages/fable52-max-ultracode',
   },
+  {
+    slug: 'neon2-low',
+    pkg: '../parkour-bench/packages/neon2-low',
+  },
+  {
+    slug: 'neon2-medium',
+    pkg: '../parkour-bench/packages/neon2-medium',
+  },
+  {
+    slug: 'neon2-high',
+    pkg: '../parkour-bench/packages/neon2-high',
+  },
+  {
+    slug: 'neon2-xhigh-r2',
+    pkg: '../parkour-bench/packages/neon2-xhigh-r2',
+  },
 ];

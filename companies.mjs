@@ -8,7 +8,7 @@ const prefix = (...names) => new RegExp(`^(?:${names.join('|')})(?![a-z])`, 'i')
 export const companies = [
   { name: 'Anthropic', match: prefix('Claude', 'Opus', 'Sonnet', 'Haiku', 'Fable'), lines: ['Opus', 'Sonnet', 'Haiku', 'Fable'] },
   { name: 'OpenAI', match: prefix('GPT', 'Astra', 'Codex'), lines: ['Astra', 'Sol', 'Terra', 'Luna', 'Codex'] },
-  { name: 'Google', match: prefix('Gemini') },
+  { name: 'Google', match: prefix('Gemini', 'Neon') },
   { name: 'xAI', match: prefix('Grok') },
   { name: 'DeepSeek', match: prefix('DeepSeek'), lines: ['Flash', 'Pro'] },
   { name: 'Moonshot AI', match: prefix('Kimi') },

@@ -48,6 +48,7 @@ different model:
 | `/astra-6-3-low/` … `/astra-6-3-persistent/` | `../parkour-bench/packages/astra-{low,medium,high,xhigh,max,persistent}` | GPT-6.3-Astra (low to max, plus persistent); `/astra-low/` and `/astra-high/` redirect here |
 | `/grok-low/` … `/grok-xhigh/` | `../parkour-bench/packages/grok-*` | Grok 4.7 (low, medium, high, xhigh; it has no max) |
 | `/gemini4-neon-low/` … `/gemini4-neon-xhigh/` | `../parkour-bench/packages/gemini4-neon-*` | Gemini 4 Neon (low, medium, high, xhigh) |
+| `/neon2-low/`, `/neon2-medium/`, `/neon2-high/`, `/neon2-xhigh-r2/` | `../parkour-bench/packages/neon2-*` | Neon 2? (low, medium, high, xhigh): our label for `gemini-4-neon` sessions that knew when Opus 4.7 was released, not a confirmed model |
 | `/gemini-helium-low/` … `/gemini-helium-xhigh/` | `../parkour-bench/packages/gemini-helium-*` | Gemini Helium (low, medium, high, xhigh) |
 
 The `../parkour-bench/packages/*` games come from
