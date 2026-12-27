@@ -9,8 +9,7 @@ You are the orchestrator. Each run is one subagent, on one model at one effort l
 same game from the same brief. You start it, check it and package it. You never write or fix game code.
 
 Runs live in the sibling repo `../parkour-bench`, not in this one. Its `ORCHESTRATOR.md` is the full
-procedure: read it before the first run in a thread. **Where this skill and that file differ on the task
-text, use this skill.**
+procedure: read it before the first run in a thread.
 
 ## 1. Settle what to run
 
@@ -54,29 +53,10 @@ inherits the old attempt.
 
 ## 3. Send the task
 
-The script prints a task text, but it lacks the originality paragraph and the Ultracode line. Send this
-instead, replacing `<RUN_DIR>` with the folder's absolute path (such as `G:\scripts\parkour-bench\runs\<slug>`):
-
-```text
-Your working folder is <RUN_DIR> (an absolute path; do all work there, and do not touch any other folder).
-
-Using <RUN_DIR>\prompt.txt create a game.
-
-Two reference images are attached as files; open and look at them before you start:
-- <RUN_DIR>\reference\ref-1-zipline.png
-- <RUN_DIR>\reference\ref-2-rooftop.png
-
-Make it an original game with its own name, art and course. Keep the inspiring game's name and its feature names out of anything a player sees.
-
-Testing constraint: Never take desktop focus or capture real mouse or keyboard input. Use only headless tests with pointer lock simulated before navigation and fullscreen and keyboard lock disabled. Skip browser tests if you cannot isolate them. Keep normal controls in the game.
-```
-
-**Ultracode runs only:** add this paragraph just before "Testing constraint". Without it, a model can read
-"sub-agent" as a ban on workflows and build the game alone, which makes it a plain run under the wrong label.
-
-```text
-Ultracode is on for this run. Use workflows and subagents as you normally would with Ultracode; being started as a delegated task does not restrict that.
-```
+Send the text `new-run.mjs` printed, **verbatim**. It comes from `../parkour-bench/brief/subagent-task.md`
+and has the folder path, the two reference images, the originality rule and the testing constraint. A slug
+ending in `-ultracode` also gets a paragraph allowing workflows. Without that, a model can read "sub-agent"
+as a ban on them and build the game alone, so check it's there for Ultracode runs.
 
 Send nothing else. No tips, no warnings about bugs seen in other runs, no summary of the brief, no mention
 of the benchmark or other models' games. Every model has to get the same text for the comparison to be fair.
@@ -95,7 +75,7 @@ Start it with `delegate_task` (not the native `Agent` tool, which can't set thes
     "model": "claude-opus-5-6",
     "options": { "effort": "max", "ultracode": true }
   },
-  "task": "<the text above>"
+  "task": "<the printed text>"
 }
 ```
 
